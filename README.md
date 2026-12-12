@@ -103,7 +103,7 @@ The v1.1 staging run adds nine ablation tests and passes **137/137** stdlib `uni
 
 ## AI-Use & Provenance Disclosure
 
-AI coding and writing assistants were used during standalone software engineering, test scaffolding, and copy-editing. Aaron Stark conceived the study, audited the primary commits, ran the fault-injection and matched-ablation benchmarks, and verified all statistical summaries. This staged release remains pending Aaron Stark's personal verification and approval and assumes his responsibility for the published artifact.
+Aaron Stark defined the research questions, system invariants, and revision requirements, directed the experimental scope, and assumes authorship responsibility. AI coding, verification, and writing assistants were used during standalone software engineering, test scaffolding, primary-source commit extraction, controlled benchmark/ablation script execution, and copy-editing under founder direction. Final publication remains subject to Aaron Stark's personal verification and release approval.
 
 The MIT `LICENSE` in this repository covers `alcub3-local-guard` original code, schemas, fixtures, tests, benchmark code, and documentation only. It is strictly separate from, and grants no rights in, private commercial runtime modules or unrelated repositories.
 
