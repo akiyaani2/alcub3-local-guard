@@ -1,0 +1,3 @@
+SYNTHETIC PUBLIC-SAFE SOLICITATION FIXTURE: NSF Source-to-Claim Evidence Loop
+Domain: Traceable source-to-claim verification and unsupported-claim flagging (synthetic fixtures only).
+Boundary: Internal evaluation and prototype verification only.

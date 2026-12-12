@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alcub3.internal/schemas/agent-engineering/review_state.schema.json",
+  "title": "ALCUB3 ReviewState",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["state", "human_review_required", "approval_authority"],
+  "properties": {
+    "state": { "enum": ["green", "yellow", "blocked", "rejected", "approved-for-agent-build"] },
+    "human_review_required": { "const": true },
+    "approval_authority": { "type": "string" }
+  }
+}

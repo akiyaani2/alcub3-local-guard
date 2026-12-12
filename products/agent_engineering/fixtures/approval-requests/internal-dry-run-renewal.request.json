@@ -1,0 +1,25 @@
+{
+  "schema_version": "internal-approval-renewal-request-v1",
+  "request_id": "agent-engineering-internal-dry-run-renewal-2026-07-11",
+  "status": "approval-required",
+  "related_expired_approval_ref": "products/agent_engineering/fixtures/approvals/internal-dry-run.approval.json",
+  "task_id": "synthetic-local-review-2026-07-11",
+  "requested_decision": "approved-internal-dry-run",
+  "requested_approval_authority": "Project Maintainer or explicitly delegated approver",
+  "requested_actions": [
+    "run localhost-only Ollama review",
+    "create deterministic local snapshots",
+    "replay deterministic local snapshots"
+  ],
+  "external_actions_requested": false,
+  "credential_use_requested": false,
+  "network_requested": false,
+  "external_paths_status": "blocked",
+  "not_authorized": [
+    "remote provider calls",
+    "external actions",
+    "credential use",
+    "public release or package publication"
+  ],
+  "reason": "The prior internal dry-run approval expired on 2026-07-08. This request asks for a new synthetic-local scope and does not authorize a replacement approval or any execution."
+}

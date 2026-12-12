@@ -1,0 +1,5249 @@
+{
+  "arms": {
+    "complete_local_guard": "D: complete_local_guard",
+    "mutex_cleanup_single": "C: mutex_cleanup_single",
+    "mutex_only": "B: mutex_only",
+    "unguarded": "A: unguarded"
+  },
+  "evaluated_at_utc": "2026-12-12T17:17:29Z",
+  "master_seed": 20261212,
+  "method": {
+    "arm_d": "unmodified LocalExecutionGuard and call_local_ollama",
+    "burst_label": "waves x 8 OS worker processes; never 160 simultaneous workers",
+    "pairing": "identical seeded workloads; randomized arm order within each seed"
+  },
+  "os_processes": true,
+  "posix_flock": true,
+  "python_version": "3.9.6",
+  "schema_version": "alcub3-local-guard-matched-ablation-v1",
+  "suite_elapsed_seconds": 218.144,
+  "workloads": {
+    "burst_waves": {
+      "arm_order_by_seed": [
+        [
+          0,
+          [
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          1,
+          [
+            "mutex_only",
+            "unguarded",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          2,
+          [
+            "mutex_cleanup_single",
+            "mutex_only",
+            "complete_local_guard",
+            "unguarded"
+          ]
+        ],
+        [
+          3,
+          [
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only"
+          ]
+        ],
+        [
+          4,
+          [
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only"
+          ]
+        ],
+        [
+          5,
+          [
+            "unguarded",
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "mutex_only"
+          ]
+        ],
+        [
+          6,
+          [
+            "complete_local_guard",
+            "mutex_only",
+            "mutex_cleanup_single",
+            "unguarded"
+          ]
+        ],
+        [
+          7,
+          [
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          8,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          9,
+          [
+            "mutex_cleanup_single",
+            "mutex_only",
+            "complete_local_guard",
+            "unguarded"
+          ]
+        ],
+        [
+          10,
+          [
+            "complete_local_guard",
+            "mutex_only",
+            "unguarded",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          11,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          12,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          13,
+          [
+            "unguarded",
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "mutex_only"
+          ]
+        ],
+        [
+          14,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          15,
+          [
+            "unguarded",
+            "complete_local_guard",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          16,
+          [
+            "mutex_only",
+            "mutex_cleanup_single",
+            "unguarded",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          17,
+          [
+            "mutex_only",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded"
+          ]
+        ],
+        [
+          18,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          19,
+          [
+            "mutex_cleanup_single",
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard"
+          ]
+        ]
+      ],
+      "arms": {
+        "complete_local_guard": {
+          "admitted_count": 60,
+          "admitted_queue_wait_ms": {
+            "max_ms": 105.031,
+            "mean_ms": 45.166,
+            "median_ms": 46.248,
+            "min_ms": 0.0,
+            "n": 60,
+            "p95_ms": 93.91,
+            "p99_ms": 105.031,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 36.899
+          },
+          "api_generate_hits": 60,
+          "api_ps_hits": 60,
+          "completed_latency_ms": {
+            "max_ms": 149.562,
+            "mean_ms": 87.743,
+            "median_ms": 87.197,
+            "min_ms": 39.1,
+            "n": 60,
+            "p95_ms": 135.227,
+            "p99_ms": 149.562,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 36.227
+          },
+          "completed_latency_ms_bootstrap_95_ci": [
+            86.271,
+            91.053
+          ],
+          "completed_latency_ms_iqr": [
+            45.388,
+            126.299
+          ],
+          "max_simultaneous_active": 1,
+          "per_wave_max_tail_ms": {
+            "max_ms": 149.562,
+            "mean_ms": 130.855,
+            "median_ms": 130.773,
+            "min_ms": 117.452,
+            "n": 20,
+            "p95_ms": 144.638,
+            "p99_ms": 149.562,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 7.386
+          },
+          "per_wave_metrics": [
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 131.065,
+                "mean_ms": 85.808,
+                "median_ms": 87.26,
+                "min_ms": 39.1,
+                "n": 3,
+                "p95_ms": 131.065,
+                "p99_ms": 131.065,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 46.0
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 131.065,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 20.949,
+                "mean_ms": 15.091,
+                "median_ms": 15.183,
+                "min_ms": 9.741,
+                "n": 5,
+                "p95_ms": 20.949,
+                "p99_ms": 20.949,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 4.316
+              },
+              "useful_completions_per_min": 1373.364,
+              "wave_seed": 0
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 131.19,
+                "mean_ms": 90.299,
+                "median_ms": 94.098,
+                "min_ms": 45.608,
+                "n": 3,
+                "p95_ms": 131.19,
+                "p99_ms": 131.19,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 42.917
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 131.19,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 26.834,
+                "mean_ms": 20.413,
+                "median_ms": 20.832,
+                "min_ms": 12.611,
+                "n": 5,
+                "p95_ms": 26.834,
+                "p99_ms": 26.834,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 5.506
+              },
+              "useful_completions_per_min": 1372.056,
+              "wave_seed": 1
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 126.36,
+                "mean_ms": 85.432,
+                "median_ms": 86.94,
+                "min_ms": 42.997,
+                "n": 3,
+                "p95_ms": 126.36,
+                "p99_ms": 126.36,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 41.702
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 126.36,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 24.953,
+                "mean_ms": 18.181,
+                "median_ms": 18.577,
+                "min_ms": 12.1,
+                "n": 5,
+                "p95_ms": 24.953,
+                "p99_ms": 24.953,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 5.075
+              },
+              "useful_completions_per_min": 1424.501,
+              "wave_seed": 2
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 135.227,
+                "mean_ms": 88.341,
+                "median_ms": 86.185,
+                "min_ms": 43.611,
+                "n": 3,
+                "p95_ms": 135.227,
+                "p99_ms": 135.227,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 45.846
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 135.227,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 23.75,
+                "mean_ms": 18.075,
+                "median_ms": 18.265,
+                "min_ms": 11.762,
+                "n": 5,
+                "p95_ms": 23.75,
+                "p99_ms": 23.75,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 4.498
+              },
+              "useful_completions_per_min": 1331.095,
+              "wave_seed": 3
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 126.378,
+                "mean_ms": 84.531,
+                "median_ms": 84.25,
+                "min_ms": 42.964,
+                "n": 3,
+                "p95_ms": 126.378,
+                "p99_ms": 126.378,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 41.708
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 126.378,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 22.22,
+                "mean_ms": 16.748,
+                "median_ms": 17.117,
+                "min_ms": 11.319,
+                "n": 5,
+                "p95_ms": 22.22,
+                "p99_ms": 22.22,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 4.394
+              },
+              "useful_completions_per_min": 1424.299,
+              "wave_seed": 4
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 122.153,
+                "mean_ms": 85.212,
+                "median_ms": 87.408,
+                "min_ms": 46.075,
+                "n": 3,
+                "p95_ms": 122.153,
+                "p99_ms": 122.153,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 38.087
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 122.153,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 25.883,
+                "mean_ms": 18.412,
+                "median_ms": 17.491,
+                "min_ms": 12.924,
+                "n": 5,
+                "p95_ms": 25.883,
+                "p99_ms": 25.883,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 4.956
+              },
+              "useful_completions_per_min": 1473.562,
+              "wave_seed": 5
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 149.562,
+                "mean_ms": 99.912,
+                "median_ms": 101.003,
+                "min_ms": 49.172,
+                "n": 3,
+                "p95_ms": 149.562,
+                "p99_ms": 149.562,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 50.204
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 149.562,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 30.289,
+                "mean_ms": 25.132,
+                "median_ms": 24.537,
+                "min_ms": 21.116,
+                "n": 5,
+                "p95_ms": 30.289,
+                "p99_ms": 30.289,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 3.933
+              },
+              "useful_completions_per_min": 1203.514,
+              "wave_seed": 6
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 134.037,
+                "mean_ms": 90.623,
+                "median_ms": 95.119,
+                "min_ms": 42.712,
+                "n": 3,
+                "p95_ms": 134.037,
+                "p99_ms": 134.037,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 45.828
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 134.037,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 25.092,
+                "mean_ms": 18.8,
+                "median_ms": 18.75,
+                "min_ms": 12.205,
+                "n": 5,
+                "p95_ms": 25.092,
+                "p99_ms": 25.092,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 4.825
+              },
+              "useful_completions_per_min": 1342.913,
+              "wave_seed": 7
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 123.934,
+                "mean_ms": 84.523,
+                "median_ms": 85.119,
+                "min_ms": 44.517,
+                "n": 3,
+                "p95_ms": 123.934,
+                "p99_ms": 123.934,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 39.712
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 123.934,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 29.415,
+                "mean_ms": 23.472,
+                "median_ms": 23.065,
+                "min_ms": 17.803,
+                "n": 5,
+                "p95_ms": 29.415,
+                "p99_ms": 29.415,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 4.856
+              },
+              "useful_completions_per_min": 1452.386,
+              "wave_seed": 8
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 126.278,
+                "mean_ms": 83.192,
+                "median_ms": 82.697,
+                "min_ms": 40.602,
+                "n": 3,
+                "p95_ms": 126.278,
+                "p99_ms": 126.278,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 42.84
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 126.278,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 37.439,
+                "mean_ms": 28.584,
+                "median_ms": 30.543,
+                "min_ms": 17.824,
+                "n": 5,
+                "p95_ms": 37.439,
+                "p99_ms": 37.439,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 8.312
+              },
+              "useful_completions_per_min": 1425.426,
+              "wave_seed": 9
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 117.452,
+                "mean_ms": 80.056,
+                "median_ms": 79.301,
+                "min_ms": 43.415,
+                "n": 3,
+                "p95_ms": 117.452,
+                "p99_ms": 117.452,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 37.024
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 117.452,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 25.555,
+                "mean_ms": 19.233,
+                "median_ms": 20.242,
+                "min_ms": 12.01,
+                "n": 5,
+                "p95_ms": 25.555,
+                "p99_ms": 25.555,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 5.323
+              },
+              "useful_completions_per_min": 1532.541,
+              "wave_seed": 10
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 130.542,
+                "mean_ms": 88.957,
+                "median_ms": 89.759,
+                "min_ms": 46.571,
+                "n": 3,
+                "p95_ms": 130.542,
+                "p99_ms": 130.542,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 41.991
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 130.542,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 30.381,
+                "mean_ms": 22.398,
+                "median_ms": 21.469,
+                "min_ms": 15.377,
+                "n": 5,
+                "p95_ms": 30.381,
+                "p99_ms": 30.381,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 5.79
+              },
+              "useful_completions_per_min": 1378.867,
+              "wave_seed": 11
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 133.655,
+                "mean_ms": 90.697,
+                "median_ms": 94.28,
+                "min_ms": 44.155,
+                "n": 3,
+                "p95_ms": 133.655,
+                "p99_ms": 133.655,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 44.857
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 133.655,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 32.412,
+                "mean_ms": 23.565,
+                "median_ms": 23.552,
+                "min_ms": 14.615,
+                "n": 5,
+                "p95_ms": 32.412,
+                "p99_ms": 32.412,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 7.552
+              },
+              "useful_completions_per_min": 1346.751,
+              "wave_seed": 12
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 130.254,
+                "mean_ms": 85.148,
+                "median_ms": 83.578,
+                "min_ms": 41.613,
+                "n": 3,
+                "p95_ms": 130.254,
+                "p99_ms": 130.254,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 44.341
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 130.254,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 28.103,
+                "mean_ms": 19.663,
+                "median_ms": 20.577,
+                "min_ms": 12.073,
+                "n": 5,
+                "p95_ms": 28.103,
+                "p99_ms": 28.103,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 6.576
+              },
+              "useful_completions_per_min": 1381.915,
+              "wave_seed": 13
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 124.79,
+                "mean_ms": 84.958,
+                "median_ms": 86.357,
+                "min_ms": 43.726,
+                "n": 3,
+                "p95_ms": 124.79,
+                "p99_ms": 124.79,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 40.55
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 124.79,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 24.277,
+                "mean_ms": 17.763,
+                "median_ms": 17.502,
+                "min_ms": 11.341,
+                "n": 5,
+                "p95_ms": 24.277,
+                "p99_ms": 24.277,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 5.037
+              },
+              "useful_completions_per_min": 1442.423,
+              "wave_seed": 14
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 144.638,
+                "mean_ms": 93.418,
+                "median_ms": 92.447,
+                "min_ms": 43.169,
+                "n": 3,
+                "p95_ms": 144.638,
+                "p99_ms": 144.638,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 50.741
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 144.638,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 20.082,
+                "mean_ms": 14.494,
+                "median_ms": 14.173,
+                "min_ms": 9.634,
+                "n": 5,
+                "p95_ms": 20.082,
+                "p99_ms": 20.082,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 4.16
+              },
+              "useful_completions_per_min": 1244.486,
+              "wave_seed": 15
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 137.694,
+                "mean_ms": 90.337,
+                "median_ms": 87.079,
+                "min_ms": 46.238,
+                "n": 3,
+                "p95_ms": 137.694,
+                "p99_ms": 137.694,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 45.815
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 137.694,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 24.548,
+                "mean_ms": 18.847,
+                "median_ms": 18.824,
+                "min_ms": 12.016,
+                "n": 5,
+                "p95_ms": 24.548,
+                "p99_ms": 24.548,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 5.027
+              },
+              "useful_completions_per_min": 1307.247,
+              "wave_seed": 16
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 128.159,
+                "mean_ms": 88.411,
+                "median_ms": 92.347,
+                "min_ms": 44.728,
+                "n": 3,
+                "p95_ms": 128.159,
+                "p99_ms": 128.159,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 41.855
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 128.159,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 26.448,
+                "mean_ms": 19.536,
+                "median_ms": 18.417,
+                "min_ms": 14.092,
+                "n": 5,
+                "p95_ms": 26.448,
+                "p99_ms": 26.448,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 4.994
+              },
+              "useful_completions_per_min": 1404.505,
+              "wave_seed": 17
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 132.731,
+                "mean_ms": 87.571,
+                "median_ms": 87.133,
+                "min_ms": 42.849,
+                "n": 3,
+                "p95_ms": 132.731,
+                "p99_ms": 132.731,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 44.943
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 132.731,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 19.313,
+                "mean_ms": 14.914,
+                "median_ms": 14.761,
+                "min_ms": 10.652,
+                "n": 5,
+                "p95_ms": 19.313,
+                "p99_ms": 19.313,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 3.434
+              },
+              "useful_completions_per_min": 1356.126,
+              "wave_seed": 18
+            },
+            {
+              "completed_count": 3,
+              "completed_latency_ms": {
+                "max_ms": 131.004,
+                "mean_ms": 87.443,
+                "median_ms": 89.175,
+                "min_ms": 42.149,
+                "n": 3,
+                "p95_ms": 131.004,
+                "p99_ms": 131.004,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 44.453
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 131.004,
+              "rejected_count": 5,
+              "rejected_latency_ms": {
+                "max_ms": 23.92,
+                "mean_ms": 17.824,
+                "median_ms": 17.618,
+                "min_ms": 11.801,
+                "n": 5,
+                "p95_ms": 23.92,
+                "p99_ms": 23.92,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 4.853
+              },
+              "useful_completions_per_min": 1374.004,
+              "wave_seed": 19
+            }
+          ],
+          "rejected_count": 100,
+          "rejected_latency_ms": {
+            "max_ms": 37.439,
+            "mean_ms": 19.557,
+            "median_ms": 19.014,
+            "min_ms": 9.634,
+            "n": 100,
+            "p95_ms": 30.289,
+            "p99_ms": 34.815,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 5.899
+          },
+          "rejection_rate": 0.625,
+          "total_calls": 160,
+          "uncertainty_method": {
+            "confidence_level": 0.95,
+            "method": "percentile bootstrap",
+            "replicates": 1000,
+            "resample_unit": "wave, with all 8 worker outcomes kept together",
+            "seed": 20261212
+          },
+          "useful_completions_per_min": 1375.567,
+          "useful_completions_per_min_bootstrap_95_ci": [
+            1341.927,
+            1408.761
+          ],
+          "useful_completions_per_min_iqr": [
+            1345.791,
+            1424.733
+          ],
+          "waves": 20,
+          "workers_per_wave": 8
+        },
+        "mutex_cleanup_single": {
+          "admitted_count": 160,
+          "admitted_queue_wait_ms": {
+            "max_ms": 267.93,
+            "mean_ms": 126.74,
+            "median_ms": 129.492,
+            "min_ms": 0.004,
+            "n": 160,
+            "p95_ms": 253.677,
+            "p99_ms": 261.15,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 83.332
+          },
+          "api_generate_hits": 160,
+          "api_ps_hits": 160,
+          "completed_latency_ms": {
+            "max_ms": 302.488,
+            "mean_ms": 163.649,
+            "median_ms": 166.524,
+            "min_ms": 32.985,
+            "n": 160,
+            "p95_ms": 291.307,
+            "p99_ms": 295.181,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 83.238
+          },
+          "completed_latency_ms_bootstrap_95_ci": [
+            160.435,
+            167.406
+          ],
+          "completed_latency_ms_iqr": [
+            98.773,
+            236.384
+          ],
+          "max_simultaneous_active": 1,
+          "per_wave_max_tail_ms": {
+            "max_ms": 302.488,
+            "mean_ms": 289.928,
+            "median_ms": 290.619,
+            "min_ms": 281.813,
+            "n": 20,
+            "p95_ms": 295.181,
+            "p99_ms": 302.488,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 5.235
+          },
+          "per_wave_metrics": [
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 281.813,
+                "mean_ms": 158.821,
+                "median_ms": 159.512,
+                "min_ms": 32.985,
+                "n": 8,
+                "p95_ms": 281.813,
+                "p99_ms": 281.813,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 87.276
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 281.813,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1703.257,
+              "wave_seed": 0
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 302.488,
+                "mean_ms": 174.249,
+                "median_ms": 178.18,
+                "min_ms": 35.785,
+                "n": 8,
+                "p95_ms": 302.488,
+                "p99_ms": 302.488,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 93.443
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 302.488,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1586.84,
+              "wave_seed": 1
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 284.277,
+                "mean_ms": 160.745,
+                "median_ms": 161.113,
+                "min_ms": 37.38,
+                "n": 8,
+                "p95_ms": 284.277,
+                "p99_ms": 284.277,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 85.779
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 284.277,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1688.494,
+              "wave_seed": 2
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 291.409,
+                "mean_ms": 163.421,
+                "median_ms": 162.18,
+                "min_ms": 37.729,
+                "n": 8,
+                "p95_ms": 291.409,
+                "p99_ms": 291.409,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 88.921
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 291.409,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1647.169,
+              "wave_seed": 3
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 283.348,
+                "mean_ms": 158.798,
+                "median_ms": 157.709,
+                "min_ms": 33.648,
+                "n": 8,
+                "p95_ms": 283.348,
+                "p99_ms": 283.348,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 86.762
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 283.348,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1694.03,
+              "wave_seed": 4
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 290.508,
+                "mean_ms": 164.882,
+                "median_ms": 163.656,
+                "min_ms": 38.792,
+                "n": 8,
+                "p95_ms": 290.508,
+                "p99_ms": 290.508,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 88.1
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 290.508,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1652.278,
+              "wave_seed": 5
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 295.147,
+                "mean_ms": 165.853,
+                "median_ms": 165.969,
+                "min_ms": 36.125,
+                "n": 8,
+                "p95_ms": 295.147,
+                "p99_ms": 295.147,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 90.584
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 295.147,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1626.308,
+              "wave_seed": 6
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 291.307,
+                "mean_ms": 164.666,
+                "median_ms": 164.993,
+                "min_ms": 37.293,
+                "n": 8,
+                "p95_ms": 291.307,
+                "p99_ms": 291.307,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 88.521
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 291.307,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1647.746,
+              "wave_seed": 7
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 288.988,
+                "mean_ms": 164.035,
+                "median_ms": 163.655,
+                "min_ms": 38.441,
+                "n": 8,
+                "p95_ms": 288.988,
+                "p99_ms": 288.988,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 87.617
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 288.988,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1660.969,
+              "wave_seed": 8
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 293.574,
+                "mean_ms": 164.949,
+                "median_ms": 164.881,
+                "min_ms": 36.754,
+                "n": 8,
+                "p95_ms": 293.574,
+                "p99_ms": 293.574,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 89.919
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 293.574,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1635.022,
+              "wave_seed": 9
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 295.181,
+                "mean_ms": 171.774,
+                "median_ms": 173.464,
+                "min_ms": 38.051,
+                "n": 8,
+                "p95_ms": 295.181,
+                "p99_ms": 295.181,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 88.782
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 295.181,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1626.121,
+              "wave_seed": 10
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 293.13,
+                "mean_ms": 162.898,
+                "median_ms": 161.923,
+                "min_ms": 36.949,
+                "n": 8,
+                "p95_ms": 293.13,
+                "p99_ms": 293.13,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 89.736
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 293.13,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1637.499,
+              "wave_seed": 11
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 290.653,
+                "mean_ms": 163.352,
+                "median_ms": 163.553,
+                "min_ms": 34.849,
+                "n": 8,
+                "p95_ms": 290.653,
+                "p99_ms": 290.653,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 89.106
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 290.653,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1651.454,
+              "wave_seed": 12
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 290.584,
+                "mean_ms": 161.897,
+                "median_ms": 162.133,
+                "min_ms": 33.605,
+                "n": 8,
+                "p95_ms": 290.584,
+                "p99_ms": 290.584,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 89.788
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 290.584,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1651.846,
+              "wave_seed": 13
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 286.015,
+                "mean_ms": 158.44,
+                "median_ms": 157.224,
+                "min_ms": 33.986,
+                "n": 8,
+                "p95_ms": 286.015,
+                "p99_ms": 286.015,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 88.224
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 286.015,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1678.234,
+              "wave_seed": 14
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 294.701,
+                "mean_ms": 165.523,
+                "median_ms": 164.997,
+                "min_ms": 38.102,
+                "n": 8,
+                "p95_ms": 294.701,
+                "p99_ms": 294.701,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 90.293
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 294.701,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1628.769,
+              "wave_seed": 15
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 291.686,
+                "mean_ms": 165.865,
+                "median_ms": 166.131,
+                "min_ms": 37.344,
+                "n": 8,
+                "p95_ms": 291.686,
+                "p99_ms": 291.686,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 89.709
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 291.686,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1645.605,
+              "wave_seed": 16
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 283.879,
+                "mean_ms": 161.155,
+                "median_ms": 160.947,
+                "min_ms": 37.72,
+                "n": 8,
+                "p95_ms": 283.879,
+                "p99_ms": 283.879,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 85.904
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 283.879,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1690.861,
+              "wave_seed": 17
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 287.136,
+                "mean_ms": 164.51,
+                "median_ms": 164.582,
+                "min_ms": 39.574,
+                "n": 8,
+                "p95_ms": 287.136,
+                "p99_ms": 287.136,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 85.973
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 287.136,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1671.682,
+              "wave_seed": 18
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 282.739,
+                "mean_ms": 157.144,
+                "median_ms": 156.092,
+                "min_ms": 34.148,
+                "n": 8,
+                "p95_ms": 282.739,
+                "p99_ms": 282.739,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 87.174
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 282.739,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1697.679,
+              "wave_seed": 19
+            }
+          ],
+          "rejected_count": 0,
+          "rejected_latency_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          },
+          "rejection_rate": 0.0,
+          "total_calls": 160,
+          "uncertainty_method": {
+            "confidence_level": 0.95,
+            "method": "percentile bootstrap",
+            "replicates": 1000,
+            "resample_unit": "wave, with all 8 worker outcomes kept together",
+            "seed": 20261212
+          },
+          "useful_completions_per_min": 1655.583,
+          "useful_completions_per_min_bootstrap_95_ci": [
+            1643.669,
+            1668.703
+          ],
+          "useful_completions_per_min_iqr": [
+            1636.88,
+            1680.799
+          ],
+          "waves": 20,
+          "workers_per_wave": 8
+        },
+        "mutex_only": {
+          "admitted_count": 160,
+          "admitted_queue_wait_ms": {
+            "max_ms": 264.73,
+            "mean_ms": 123.152,
+            "median_ms": 117.837,
+            "min_ms": 0.003,
+            "n": 160,
+            "p95_ms": 247.449,
+            "p99_ms": 253.161,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 81.409
+          },
+          "api_generate_hits": 160,
+          "api_ps_hits": 0,
+          "completed_latency_ms": {
+            "max_ms": 298.819,
+            "mean_ms": 160.253,
+            "median_ms": 163.957,
+            "min_ms": 32.255,
+            "n": 160,
+            "p95_ms": 284.674,
+            "p99_ms": 292.306,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 81.413
+          },
+          "completed_latency_ms_bootstrap_95_ci": [
+            158.234,
+            165.847
+          ],
+          "completed_latency_ms_iqr": [
+            97.941,
+            230.522
+          ],
+          "max_simultaneous_active": 1,
+          "per_wave_max_tail_ms": {
+            "max_ms": 298.819,
+            "mean_ms": 284.021,
+            "median_ms": 284.063,
+            "min_ms": 275.095,
+            "n": 20,
+            "p95_ms": 292.306,
+            "p99_ms": 298.819,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 5.426
+          },
+          "per_wave_metrics": [
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 275.095,
+                "mean_ms": 155.194,
+                "median_ms": 155.497,
+                "min_ms": 36.596,
+                "n": 8,
+                "p95_ms": 275.095,
+                "p99_ms": 275.095,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 83.211
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 275.095,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1744.852,
+              "wave_seed": 0
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 280.256,
+                "mean_ms": 156.983,
+                "median_ms": 157.258,
+                "min_ms": 34.326,
+                "n": 8,
+                "p95_ms": 280.256,
+                "p99_ms": 280.256,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 86.977
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 280.256,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1712.72,
+              "wave_seed": 1
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 280.783,
+                "mean_ms": 159.016,
+                "median_ms": 159.978,
+                "min_ms": 36.417,
+                "n": 8,
+                "p95_ms": 280.783,
+                "p99_ms": 280.783,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 85.431
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 280.783,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1709.505,
+              "wave_seed": 2
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 278.825,
+                "mean_ms": 159.141,
+                "median_ms": 159.998,
+                "min_ms": 36.724,
+                "n": 8,
+                "p95_ms": 278.825,
+                "p99_ms": 278.825,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 85.216
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 278.825,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1721.51,
+              "wave_seed": 3
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 289.672,
+                "mean_ms": 161.394,
+                "median_ms": 159.947,
+                "min_ms": 35.969,
+                "n": 8,
+                "p95_ms": 289.672,
+                "p99_ms": 289.672,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 88.655
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 289.672,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1657.047,
+              "wave_seed": 4
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 279.662,
+                "mean_ms": 160.247,
+                "median_ms": 162.347,
+                "min_ms": 32.255,
+                "n": 8,
+                "p95_ms": 279.662,
+                "p99_ms": 279.662,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 85.302
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 279.662,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1716.358,
+              "wave_seed": 5
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 277.569,
+                "mean_ms": 155.739,
+                "median_ms": 155.005,
+                "min_ms": 34.847,
+                "n": 8,
+                "p95_ms": 277.569,
+                "p99_ms": 277.569,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 84.673
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 277.569,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1729.3,
+              "wave_seed": 6
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 285.249,
+                "mean_ms": 160.216,
+                "median_ms": 160.025,
+                "min_ms": 37.024,
+                "n": 8,
+                "p95_ms": 285.249,
+                "p99_ms": 285.249,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 86.45
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 285.249,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1682.74,
+              "wave_seed": 7
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 285.885,
+                "mean_ms": 160.263,
+                "median_ms": 160.516,
+                "min_ms": 34.829,
+                "n": 8,
+                "p95_ms": 285.885,
+                "p99_ms": 285.885,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 87.657
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 285.885,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1678.997,
+              "wave_seed": 8
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 287.612,
+                "mean_ms": 162.246,
+                "median_ms": 162.585,
+                "min_ms": 36.729,
+                "n": 8,
+                "p95_ms": 287.612,
+                "p99_ms": 287.612,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 87.715
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 287.612,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1668.915,
+              "wave_seed": 9
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 283.88,
+                "mean_ms": 161.445,
+                "median_ms": 163.434,
+                "min_ms": 37.3,
+                "n": 8,
+                "p95_ms": 283.88,
+                "p99_ms": 283.88,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 85.911
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 283.88,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1690.855,
+              "wave_seed": 10
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 298.819,
+                "mean_ms": 172.592,
+                "median_ms": 175.066,
+                "min_ms": 37.034,
+                "n": 8,
+                "p95_ms": 298.819,
+                "p99_ms": 298.819,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 90.769
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 298.819,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1606.324,
+              "wave_seed": 11
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 284.247,
+                "mean_ms": 161.592,
+                "median_ms": 162.986,
+                "min_ms": 36.842,
+                "n": 8,
+                "p95_ms": 284.247,
+                "p99_ms": 284.247,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 85.995
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 284.247,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1688.672,
+              "wave_seed": 12
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 282.114,
+                "mean_ms": 157.872,
+                "median_ms": 157.801,
+                "min_ms": 34.39,
+                "n": 8,
+                "p95_ms": 282.114,
+                "p99_ms": 282.114,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 86.679
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 282.114,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1701.44,
+              "wave_seed": 13
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 280.186,
+                "mean_ms": 158.211,
+                "median_ms": 159.014,
+                "min_ms": 36.637,
+                "n": 8,
+                "p95_ms": 280.186,
+                "p99_ms": 280.186,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 85.055
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 280.186,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1713.148,
+              "wave_seed": 14
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 284.8,
+                "mean_ms": 159.318,
+                "median_ms": 158.686,
+                "min_ms": 35.208,
+                "n": 8,
+                "p95_ms": 284.8,
+                "p99_ms": 284.8,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 87.148
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 284.8,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1685.393,
+              "wave_seed": 15
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 286.668,
+                "mean_ms": 162.322,
+                "median_ms": 163.124,
+                "min_ms": 36.855,
+                "n": 8,
+                "p95_ms": 286.668,
+                "p99_ms": 286.668,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 88.029
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 286.668,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1674.411,
+              "wave_seed": 16
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 284.674,
+                "mean_ms": 160.261,
+                "median_ms": 158.559,
+                "min_ms": 38.169,
+                "n": 8,
+                "p95_ms": 284.674,
+                "p99_ms": 284.674,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 86.737
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 284.674,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1686.139,
+              "wave_seed": 17
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 292.306,
+                "mean_ms": 162.678,
+                "median_ms": 163.344,
+                "min_ms": 35.3,
+                "n": 8,
+                "p95_ms": 292.306,
+                "p99_ms": 292.306,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 89.625
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 292.306,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1642.115,
+              "wave_seed": 18
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 282.119,
+                "mean_ms": 158.323,
+                "median_ms": 157.486,
+                "min_ms": 36.614,
+                "n": 8,
+                "p95_ms": 282.119,
+                "p99_ms": 282.119,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 86.043
+              },
+              "max_simultaneous_active": 1,
+              "per_wave_max_tail_ms": 282.119,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 1701.41,
+              "wave_seed": 19
+            }
+          ],
+          "rejected_count": 0,
+          "rejected_latency_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          },
+          "rejection_rate": 0.0,
+          "total_calls": 160,
+          "uncertainty_method": {
+            "confidence_level": 0.95,
+            "method": "percentile bootstrap",
+            "replicates": 1000,
+            "resample_unit": "wave, with all 8 worker outcomes kept together",
+            "seed": 20261212
+          },
+          "useful_completions_per_min": 1690.016,
+          "useful_completions_per_min_bootstrap_95_ci": [
+            1675.558,
+            1702.199
+          ],
+          "useful_completions_per_min_iqr": [
+            1677.85,
+            1712.827
+          ],
+          "waves": 20,
+          "workers_per_wave": 8
+        },
+        "unguarded": {
+          "admitted_count": 160,
+          "admitted_queue_wait_ms": {
+            "max_ms": 0.0,
+            "mean_ms": 0.0,
+            "median_ms": 0.0,
+            "min_ms": 0.0,
+            "n": 160,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 0.0
+          },
+          "api_generate_hits": 160,
+          "api_ps_hits": 0,
+          "completed_latency_ms": {
+            "max_ms": 40.496,
+            "mean_ms": 36.778,
+            "median_ms": 36.963,
+            "min_ms": 32.597,
+            "n": 160,
+            "p95_ms": 38.907,
+            "p99_ms": 39.675,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 1.523
+          },
+          "completed_latency_ms_bootstrap_95_ci": [
+            36.617,
+            37.477
+          ],
+          "completed_latency_ms_iqr": [
+            35.754,
+            37.871
+          ],
+          "max_simultaneous_active": 8,
+          "per_wave_max_tail_ms": {
+            "max_ms": 40.496,
+            "mean_ms": 38.366,
+            "median_ms": 38.54,
+            "min_ms": 36.645,
+            "n": 20,
+            "p95_ms": 39.675,
+            "p99_ms": 40.496,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 0.98
+          },
+          "per_wave_metrics": [
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 37.421,
+                "mean_ms": 36.753,
+                "median_ms": 36.834,
+                "min_ms": 35.51,
+                "n": 8,
+                "p95_ms": 37.421,
+                "p99_ms": 37.421,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 0.566
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 37.421,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12827.022,
+              "wave_seed": 0
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 38.031,
+                "mean_ms": 37.139,
+                "median_ms": 37.17,
+                "min_ms": 36.55,
+                "n": 8,
+                "p95_ms": 38.031,
+                "p99_ms": 38.031,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 0.475
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 38.031,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12621.283,
+              "wave_seed": 1
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 39.675,
+                "mean_ms": 37.512,
+                "median_ms": 37.838,
+                "min_ms": 33.984,
+                "n": 8,
+                "p95_ms": 39.675,
+                "p99_ms": 39.675,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.701
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 39.675,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12098.299,
+              "wave_seed": 2
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 37.995,
+                "mean_ms": 36.339,
+                "median_ms": 36.566,
+                "min_ms": 34.558,
+                "n": 8,
+                "p95_ms": 37.995,
+                "p99_ms": 37.995,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.687
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 37.995,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12633.241,
+              "wave_seed": 3
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 38.486,
+                "mean_ms": 36.227,
+                "median_ms": 36.353,
+                "min_ms": 34.065,
+                "n": 8,
+                "p95_ms": 38.486,
+                "p99_ms": 38.486,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.852
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 38.486,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12472.068,
+              "wave_seed": 4
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 38.754,
+                "mean_ms": 36.109,
+                "median_ms": 34.982,
+                "min_ms": 34.405,
+                "n": 8,
+                "p95_ms": 38.754,
+                "p99_ms": 38.754,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.888
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 38.754,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12385.818,
+              "wave_seed": 5
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 38.238,
+                "mean_ms": 37.136,
+                "median_ms": 37.086,
+                "min_ms": 36.248,
+                "n": 8,
+                "p95_ms": 38.238,
+                "p99_ms": 38.238,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 0.674
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 38.238,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12552.958,
+              "wave_seed": 6
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 40.496,
+                "mean_ms": 38.295,
+                "median_ms": 38.042,
+                "min_ms": 36.938,
+                "n": 8,
+                "p95_ms": 40.496,
+                "p99_ms": 40.496,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.105
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 40.496,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 11853.023,
+              "wave_seed": 7
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 37.858,
+                "mean_ms": 37.43,
+                "median_ms": 37.6,
+                "min_ms": 36.018,
+                "n": 8,
+                "p95_ms": 37.858,
+                "p99_ms": 37.858,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 0.594
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 37.858,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12678.958,
+              "wave_seed": 8
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 36.645,
+                "mean_ms": 35.13,
+                "median_ms": 35.446,
+                "min_ms": 32.597,
+                "n": 8,
+                "p95_ms": 36.645,
+                "p99_ms": 36.645,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.212
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 36.645,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 13098.649,
+              "wave_seed": 9
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 37.344,
+                "mean_ms": 36.734,
+                "median_ms": 36.831,
+                "min_ms": 36.002,
+                "n": 8,
+                "p95_ms": 37.344,
+                "p99_ms": 37.344,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 0.448
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 37.344,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12853.47,
+              "wave_seed": 10
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 38.925,
+                "mean_ms": 35.28,
+                "median_ms": 35.164,
+                "min_ms": 33.495,
+                "n": 8,
+                "p95_ms": 38.925,
+                "p99_ms": 38.925,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.754
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 38.925,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12331.407,
+              "wave_seed": 11
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 36.719,
+                "mean_ms": 35.796,
+                "median_ms": 36.239,
+                "min_ms": 34.21,
+                "n": 8,
+                "p95_ms": 36.719,
+                "p99_ms": 36.719,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 0.963
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 36.719,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 13072.251,
+              "wave_seed": 12
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 37.257,
+                "mean_ms": 36.552,
+                "median_ms": 36.702,
+                "min_ms": 35.599,
+                "n": 8,
+                "p95_ms": 37.257,
+                "p99_ms": 37.257,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 0.614
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 37.257,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12883.485,
+              "wave_seed": 13
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 39.029,
+                "mean_ms": 36.317,
+                "median_ms": 36.403,
+                "min_ms": 33.536,
+                "n": 8,
+                "p95_ms": 39.029,
+                "p99_ms": 39.029,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.67
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 39.029,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12298.547,
+              "wave_seed": 14
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 38.593,
+                "mean_ms": 36.051,
+                "median_ms": 36.059,
+                "min_ms": 32.598,
+                "n": 8,
+                "p95_ms": 38.593,
+                "p99_ms": 38.593,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 2.354
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 38.593,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12437.489,
+              "wave_seed": 15
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 39.069,
+                "mean_ms": 37.792,
+                "median_ms": 37.425,
+                "min_ms": 36.591,
+                "n": 8,
+                "p95_ms": 39.069,
+                "p99_ms": 39.069,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.043
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 39.069,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12285.956,
+              "wave_seed": 16
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 38.758,
+                "mean_ms": 37.539,
+                "median_ms": 37.864,
+                "min_ms": 34.551,
+                "n": 8,
+                "p95_ms": 38.758,
+                "p99_ms": 38.758,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.282
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 38.758,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12384.54,
+              "wave_seed": 17
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 38.725,
+                "mean_ms": 37.503,
+                "median_ms": 38.213,
+                "min_ms": 34.999,
+                "n": 8,
+                "p95_ms": 38.725,
+                "p99_ms": 38.725,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.554
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 38.725,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12395.094,
+              "wave_seed": 18
+            },
+            {
+              "completed_count": 8,
+              "completed_latency_ms": {
+                "max_ms": 39.307,
+                "mean_ms": 37.929,
+                "median_ms": 38.355,
+                "min_ms": 36.504,
+                "n": 8,
+                "p95_ms": 39.307,
+                "p99_ms": 39.307,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.066
+              },
+              "max_simultaneous_active": 8,
+              "per_wave_max_tail_ms": 39.307,
+              "rejected_count": 0,
+              "rejected_latency_ms": {
+                "max_ms": null,
+                "mean_ms": null,
+                "median_ms": null,
+                "min_ms": null,
+                "n": 0,
+                "p95_ms": null,
+                "p99_ms": null,
+                "percentile_method": "nearest-rank",
+                "sd_ms": null
+              },
+              "useful_completions_per_min": 12211.565,
+              "wave_seed": 19
+            }
+          ],
+          "rejected_count": 0,
+          "rejected_latency_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          },
+          "rejection_rate": 0.0,
+          "total_calls": 160,
+          "uncertainty_method": {
+            "confidence_level": 0.95,
+            "method": "percentile bootstrap",
+            "replicates": 1000,
+            "resample_unit": "wave, with all 8 worker outcomes kept together",
+            "seed": 20261212
+          },
+          "useful_completions_per_min": 12510.996,
+          "useful_completions_per_min_bootstrap_95_ci": [
+            12375.558,
+            12647.49
+          ],
+          "useful_completions_per_min_iqr": [
+            12323.192,
+            12715.974
+          ],
+          "waves": 20,
+          "workers_per_wave": 8
+        }
+      },
+      "label": "20 waves x 8 OS worker processes",
+      "name": "burst_waves",
+      "queue_timeout_seconds": 5.0,
+      "service_delay_ms": 25.0
+    },
+    "normal_sequential": {
+      "cases": [
+        {
+          "arm_order_by_seed": [
+            [
+              0,
+              [
+                "mutex_cleanup_single",
+                "mutex_only",
+                "complete_local_guard",
+                "unguarded"
+              ]
+            ],
+            [
+              1,
+              [
+                "mutex_only",
+                "mutex_cleanup_single",
+                "complete_local_guard",
+                "unguarded"
+              ]
+            ],
+            [
+              2,
+              [
+                "unguarded",
+                "complete_local_guard",
+                "mutex_only",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              3,
+              [
+                "mutex_only",
+                "mutex_cleanup_single",
+                "complete_local_guard",
+                "unguarded"
+              ]
+            ],
+            [
+              4,
+              [
+                "mutex_cleanup_single",
+                "complete_local_guard",
+                "unguarded",
+                "mutex_only"
+              ]
+            ],
+            [
+              5,
+              [
+                "complete_local_guard",
+                "mutex_only",
+                "mutex_cleanup_single",
+                "unguarded"
+              ]
+            ],
+            [
+              6,
+              [
+                "mutex_cleanup_single",
+                "complete_local_guard",
+                "unguarded",
+                "mutex_only"
+              ]
+            ],
+            [
+              7,
+              [
+                "mutex_only",
+                "unguarded",
+                "complete_local_guard",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              8,
+              [
+                "mutex_only",
+                "unguarded",
+                "mutex_cleanup_single",
+                "complete_local_guard"
+              ]
+            ],
+            [
+              9,
+              [
+                "unguarded",
+                "complete_local_guard",
+                "mutex_cleanup_single",
+                "mutex_only"
+              ]
+            ],
+            [
+              10,
+              [
+                "unguarded",
+                "complete_local_guard",
+                "mutex_only",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              11,
+              [
+                "mutex_cleanup_single",
+                "complete_local_guard",
+                "unguarded",
+                "mutex_only"
+              ]
+            ],
+            [
+              12,
+              [
+                "mutex_only",
+                "complete_local_guard",
+                "unguarded",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              13,
+              [
+                "complete_local_guard",
+                "mutex_only",
+                "mutex_cleanup_single",
+                "unguarded"
+              ]
+            ],
+            [
+              14,
+              [
+                "mutex_only",
+                "complete_local_guard",
+                "unguarded",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              15,
+              [
+                "mutex_cleanup_single",
+                "mutex_only",
+                "complete_local_guard",
+                "unguarded"
+              ]
+            ],
+            [
+              16,
+              [
+                "complete_local_guard",
+                "mutex_only",
+                "mutex_cleanup_single",
+                "unguarded"
+              ]
+            ],
+            [
+              17,
+              [
+                "mutex_only",
+                "complete_local_guard",
+                "unguarded",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              18,
+              [
+                "mutex_cleanup_single",
+                "unguarded",
+                "mutex_only",
+                "complete_local_guard"
+              ]
+            ],
+            [
+              19,
+              [
+                "mutex_cleanup_single",
+                "mutex_only",
+                "complete_local_guard",
+                "unguarded"
+              ]
+            ],
+            [
+              20,
+              [
+                "complete_local_guard",
+                "unguarded",
+                "mutex_cleanup_single",
+                "mutex_only"
+              ]
+            ],
+            [
+              21,
+              [
+                "mutex_only",
+                "mutex_cleanup_single",
+                "unguarded",
+                "complete_local_guard"
+              ]
+            ],
+            [
+              22,
+              [
+                "mutex_only",
+                "mutex_cleanup_single",
+                "complete_local_guard",
+                "unguarded"
+              ]
+            ],
+            [
+              23,
+              [
+                "mutex_only",
+                "complete_local_guard",
+                "mutex_cleanup_single",
+                "unguarded"
+              ]
+            ],
+            [
+              24,
+              [
+                "unguarded",
+                "mutex_only",
+                "mutex_cleanup_single",
+                "complete_local_guard"
+              ]
+            ],
+            [
+              25,
+              [
+                "mutex_only",
+                "mutex_cleanup_single",
+                "complete_local_guard",
+                "unguarded"
+              ]
+            ],
+            [
+              26,
+              [
+                "mutex_cleanup_single",
+                "unguarded",
+                "mutex_only",
+                "complete_local_guard"
+              ]
+            ],
+            [
+              27,
+              [
+                "mutex_only",
+                "mutex_cleanup_single",
+                "unguarded",
+                "complete_local_guard"
+              ]
+            ],
+            [
+              28,
+              [
+                "mutex_only",
+                "unguarded",
+                "complete_local_guard",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              29,
+              [
+                "mutex_only",
+                "complete_local_guard",
+                "unguarded",
+                "mutex_cleanup_single"
+              ]
+            ]
+          ],
+          "arms": {
+            "complete_local_guard": {
+              "admitted_count": 30,
+              "completions_per_min": 4755.061,
+              "completions_per_sec": 79.251,
+              "latency_ms": {
+                "max_ms": 16.029,
+                "mean_ms": 12.618,
+                "median_ms": 12.492,
+                "min_ms": 11.388,
+                "n": 30,
+                "p95_ms": 14.377,
+                "p99_ms": 16.029,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 0.944
+              },
+              "rejected_count": 0
+            },
+            "mutex_cleanup_single": {
+              "admitted_count": 30,
+              "completions_per_min": 8410.311,
+              "completions_per_sec": 140.172,
+              "latency_ms": {
+                "max_ms": 9.11,
+                "mean_ms": 7.134,
+                "median_ms": 6.973,
+                "min_ms": 6.517,
+                "n": 30,
+                "p95_ms": 8.572,
+                "p99_ms": 9.11,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 0.574
+              },
+              "rejected_count": 0
+            },
+            "mutex_only": {
+              "admitted_count": 30,
+              "completions_per_min": 9345.115,
+              "completions_per_sec": 155.752,
+              "latency_ms": {
+                "max_ms": 7.534,
+                "mean_ms": 6.42,
+                "median_ms": 6.283,
+                "min_ms": 5.905,
+                "n": 30,
+                "p95_ms": 7.211,
+                "p99_ms": 7.534,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 0.408
+              },
+              "rejected_count": 0
+            },
+            "unguarded": {
+              "admitted_count": 30,
+              "completions_per_min": 9410.436,
+              "completions_per_sec": 156.841,
+              "latency_ms": {
+                "max_ms": 14.547,
+                "mean_ms": 6.376,
+                "median_ms": 6.072,
+                "min_ms": 5.642,
+                "n": 30,
+                "p95_ms": 6.754,
+                "p99_ms": 14.547,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.567
+              },
+              "rejected_count": 0
+            }
+          },
+          "mock_delay_ms": 0.0,
+          "name": "normal_sequential",
+          "paired_deltas_ms": {
+            "B_minus_A_ms": [
+              -0.216,
+              0.403,
+              0.372,
+              -0.212,
+              0.164,
+              0.39,
+              0.122,
+              -0.603,
+              0.491,
+              0.075,
+              0.869,
+              0.175,
+              0.249,
+              1.369,
+              0.528,
+              1.096,
+              -0.06,
+              -0.242,
+              0.28,
+              0.863,
+              0.37,
+              0.179,
+              -0.002,
+              0.888,
+              0.59,
+              0.391,
+              0.507,
+              0.297,
+              -7.559,
+              -0.437
+            ],
+            "C_minus_A_ms": [
+              0.511,
+              1.157,
+              1.222,
+              0.602,
+              1.369,
+              1.179,
+              0.57,
+              2.602,
+              1.094,
+              0.923,
+              1.591,
+              1.081,
+              1.048,
+              2.407,
+              0.937,
+              2.168,
+              0.335,
+              0.977,
+              0.834,
+              1.375,
+              0.727,
+              0.717,
+              0.78,
+              0.51,
+              0.21,
+              1.349,
+              1.161,
+              0.876,
+              -7.729,
+              0.163
+            ],
+            "D_minus_A_ms": [
+              8.173,
+              5.833,
+              9.852,
+              6.655,
+              7.517,
+              5.858,
+              6.436,
+              5.855,
+              7.868,
+              5.914,
+              5.653,
+              6.484,
+              5.622,
+              6.118,
+              6.689,
+              6.558,
+              6.709,
+              6.497,
+              5.635,
+              6.92,
+              6.316,
+              6.457,
+              6.262,
+              6.082,
+              6.073,
+              6.028,
+              7.083,
+              5.228,
+              -1.708,
+              6.6
+            ]
+          },
+          "paired_incremental_latency": {
+            "B_minus_A_ms": {
+              "bootstrap_95_ci_ms": [
+                0.143,
+                0.397
+              ],
+              "bootstrap_replicates": 1000,
+              "bootstrap_resample_unit": "paired seed",
+              "bootstrap_seed": 20261212,
+              "iqr_ms": [
+                0.017,
+                0.503
+              ],
+              "max_ms": 1.369,
+              "mean_ms": 0.045,
+              "median_ms": 0.288,
+              "min_ms": -7.559,
+              "n": 30,
+              "p95_ms": 1.096,
+              "p99_ms": 1.369,
+              "paired_deltas_ms": [
+                -0.216,
+                0.403,
+                0.372,
+                -0.212,
+                0.164,
+                0.39,
+                0.122,
+                -0.603,
+                0.491,
+                0.075,
+                0.869,
+                0.175,
+                0.249,
+                1.369,
+                0.528,
+                1.096,
+                -0.06,
+                -0.242,
+                0.28,
+                0.863,
+                0.37,
+                0.179,
+                -0.002,
+                0.888,
+                0.59,
+                0.391,
+                0.507,
+                0.297,
+                -7.559,
+                -0.437
+              ],
+              "percentile_method": "nearest-rank",
+              "sd_ms": 1.501
+            },
+            "C_minus_A_ms": {
+              "bootstrap_95_ci_ms": [
+                0.753,
+                1.159
+              ],
+              "bootstrap_replicates": 1000,
+              "bootstrap_resample_unit": "paired seed",
+              "bootstrap_seed": 20261212,
+              "iqr_ms": [
+                0.631,
+                1.211
+              ],
+              "max_ms": 2.602,
+              "mean_ms": 0.758,
+              "median_ms": 0.957,
+              "min_ms": -7.729,
+              "n": 30,
+              "p95_ms": 2.407,
+              "p99_ms": 2.602,
+              "paired_deltas_ms": [
+                0.511,
+                1.157,
+                1.222,
+                0.602,
+                1.369,
+                1.179,
+                0.57,
+                2.602,
+                1.094,
+                0.923,
+                1.591,
+                1.081,
+                1.048,
+                2.407,
+                0.937,
+                2.168,
+                0.335,
+                0.977,
+                0.834,
+                1.375,
+                0.727,
+                0.717,
+                0.78,
+                0.51,
+                0.21,
+                1.349,
+                1.161,
+                0.876,
+                -7.729,
+                0.163
+              ],
+              "percentile_method": "nearest-rank",
+              "sd_ms": 1.703
+            },
+            "D_minus_A_ms": {
+              "bootstrap_95_ci_ms": [
+                6.028,
+                6.579
+              ],
+              "bootstrap_replicates": 1000,
+              "bootstrap_resample_unit": "paired seed",
+              "bootstrap_seed": 20261212,
+              "iqr_ms": [
+                5.872,
+                6.681
+              ],
+              "max_ms": 9.852,
+              "mean_ms": 6.242,
+              "median_ms": 6.376,
+              "min_ms": -1.708,
+              "n": 30,
+              "p95_ms": 8.173,
+              "p99_ms": 9.852,
+              "paired_deltas_ms": [
+                8.173,
+                5.833,
+                9.852,
+                6.655,
+                7.517,
+                5.858,
+                6.436,
+                5.855,
+                7.868,
+                5.914,
+                5.653,
+                6.484,
+                5.622,
+                6.118,
+                6.689,
+                6.558,
+                6.709,
+                6.497,
+                5.635,
+                6.92,
+                6.316,
+                6.457,
+                6.262,
+                6.082,
+                6.073,
+                6.028,
+                7.083,
+                5.228,
+                -1.708,
+                6.6
+              ],
+              "percentile_method": "nearest-rank",
+              "sd_ms": 1.754
+            }
+          },
+          "seeds": 30
+        },
+        {
+          "arm_order_by_seed": [
+            [
+              0,
+              [
+                "mutex_only",
+                "complete_local_guard",
+                "unguarded",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              1,
+              [
+                "mutex_only",
+                "mutex_cleanup_single",
+                "unguarded",
+                "complete_local_guard"
+              ]
+            ],
+            [
+              2,
+              [
+                "unguarded",
+                "complete_local_guard",
+                "mutex_only",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              3,
+              [
+                "mutex_only",
+                "mutex_cleanup_single",
+                "complete_local_guard",
+                "unguarded"
+              ]
+            ],
+            [
+              4,
+              [
+                "mutex_cleanup_single",
+                "mutex_only",
+                "complete_local_guard",
+                "unguarded"
+              ]
+            ],
+            [
+              5,
+              [
+                "complete_local_guard",
+                "mutex_cleanup_single",
+                "unguarded",
+                "mutex_only"
+              ]
+            ],
+            [
+              6,
+              [
+                "complete_local_guard",
+                "mutex_cleanup_single",
+                "mutex_only",
+                "unguarded"
+              ]
+            ],
+            [
+              7,
+              [
+                "unguarded",
+                "mutex_only",
+                "mutex_cleanup_single",
+                "complete_local_guard"
+              ]
+            ],
+            [
+              8,
+              [
+                "complete_local_guard",
+                "unguarded",
+                "mutex_only",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              9,
+              [
+                "complete_local_guard",
+                "unguarded",
+                "mutex_cleanup_single",
+                "mutex_only"
+              ]
+            ],
+            [
+              10,
+              [
+                "complete_local_guard",
+                "mutex_cleanup_single",
+                "mutex_only",
+                "unguarded"
+              ]
+            ],
+            [
+              11,
+              [
+                "complete_local_guard",
+                "mutex_only",
+                "mutex_cleanup_single",
+                "unguarded"
+              ]
+            ],
+            [
+              12,
+              [
+                "unguarded",
+                "mutex_only",
+                "mutex_cleanup_single",
+                "complete_local_guard"
+              ]
+            ],
+            [
+              13,
+              [
+                "unguarded",
+                "mutex_only",
+                "complete_local_guard",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              14,
+              [
+                "mutex_only",
+                "mutex_cleanup_single",
+                "complete_local_guard",
+                "unguarded"
+              ]
+            ],
+            [
+              15,
+              [
+                "unguarded",
+                "mutex_cleanup_single",
+                "mutex_only",
+                "complete_local_guard"
+              ]
+            ],
+            [
+              16,
+              [
+                "unguarded",
+                "mutex_cleanup_single",
+                "complete_local_guard",
+                "mutex_only"
+              ]
+            ],
+            [
+              17,
+              [
+                "mutex_only",
+                "complete_local_guard",
+                "unguarded",
+                "mutex_cleanup_single"
+              ]
+            ],
+            [
+              18,
+              [
+                "complete_local_guard",
+                "unguarded",
+                "mutex_cleanup_single",
+                "mutex_only"
+              ]
+            ],
+            [
+              19,
+              [
+                "complete_local_guard",
+                "mutex_cleanup_single",
+                "unguarded",
+                "mutex_only"
+              ]
+            ]
+          ],
+          "arms": {
+            "complete_local_guard": {
+              "admitted_count": 20,
+              "completions_per_min": 1440.827,
+              "completions_per_sec": 24.014,
+              "latency_ms": {
+                "max_ms": 46.884,
+                "mean_ms": 41.643,
+                "median_ms": 41.447,
+                "min_ms": 38.424,
+                "n": 20,
+                "p95_ms": 43.739,
+                "p99_ms": 46.884,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.856
+              },
+              "rejected_count": 0
+            },
+            "mutex_cleanup_single": {
+              "admitted_count": 20,
+              "completions_per_min": 1673.332,
+              "completions_per_sec": 27.889,
+              "latency_ms": {
+                "max_ms": 37.952,
+                "mean_ms": 35.857,
+                "median_ms": 35.93,
+                "min_ms": 33.167,
+                "n": 20,
+                "p95_ms": 37.464,
+                "p99_ms": 37.952,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.338
+              },
+              "rejected_count": 0
+            },
+            "mutex_only": {
+              "admitted_count": 20,
+              "completions_per_min": 1734.059,
+              "completions_per_sec": 28.901,
+              "latency_ms": {
+                "max_ms": 36.808,
+                "mean_ms": 34.601,
+                "median_ms": 35.311,
+                "min_ms": 31.478,
+                "n": 20,
+                "p95_ms": 36.261,
+                "p99_ms": 36.808,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.731
+              },
+              "rejected_count": 0
+            },
+            "unguarded": {
+              "admitted_count": 20,
+              "completions_per_min": 1719.205,
+              "completions_per_sec": 28.653,
+              "latency_ms": {
+                "max_ms": 38.517,
+                "mean_ms": 34.9,
+                "median_ms": 35.236,
+                "min_ms": 31.339,
+                "n": 20,
+                "p95_ms": 36.599,
+                "p99_ms": 38.517,
+                "percentile_method": "nearest-rank",
+                "sd_ms": 1.729
+              },
+              "rejected_count": 0
+            }
+          },
+          "mock_delay_ms": 25.0,
+          "name": "normal_sequential",
+          "paired_deltas_ms": {
+            "B_minus_A_ms": [
+              -1.636,
+              -0.837,
+              2.521,
+              -2.604,
+              -0.901,
+              -0.338,
+              -4.801,
+              -2.223,
+              3.501,
+              -0.671,
+              3.127,
+              0.751,
+              -1.155,
+              -1.975,
+              3.471,
+              1.81,
+              -3.232,
+              0.27,
+              0.722,
+              -1.779
+            ],
+            "C_minus_A_ms": [
+              0.923,
+              0.343,
+              -0.355,
+              -0.565,
+              -0.021,
+              -0.271,
+              -0.638,
+              0.852,
+              1.243,
+              1.471,
+              1.891,
+              1.898,
+              0.301,
+              -0.775,
+              2.685,
+              4.552,
+              2.477,
+              0.077,
+              0.316,
+              2.731
+            ],
+            "D_minus_A_ms": [
+              2.567,
+              7.592,
+              8.787,
+              2.989,
+              5.381,
+              7.14,
+              5.02,
+              6.748,
+              7.204,
+              9.348,
+              8.768,
+              11.395,
+              3.752,
+              7.252,
+              8.857,
+              7.731,
+              6.36,
+              4.775,
+              8.26,
+              4.932
+            ]
+          },
+          "paired_incremental_latency": {
+            "B_minus_A_ms": {
+              "bootstrap_95_ci_ms": [
+                -1.707,
+                0.736
+              ],
+              "bootstrap_replicates": 1000,
+              "bootstrap_resample_unit": "paired seed",
+              "bootstrap_seed": 20261212,
+              "iqr_ms": [
+                -1.828,
+                1.016
+              ],
+              "max_ms": 3.501,
+              "mean_ms": -0.299,
+              "median_ms": -0.754,
+              "min_ms": -4.801,
+              "n": 20,
+              "p95_ms": 3.471,
+              "p99_ms": 3.501,
+              "paired_deltas_ms": [
+                -1.636,
+                -0.837,
+                2.521,
+                -2.604,
+                -0.901,
+                -0.338,
+                -4.801,
+                -2.223,
+                3.501,
+                -0.671,
+                3.127,
+                0.751,
+                -1.155,
+                -1.975,
+                3.471,
+                1.81,
+                -3.232,
+                0.27,
+                0.722,
+                -1.779
+              ],
+              "percentile_method": "nearest-rank",
+              "sd_ms": 2.311
+            },
+            "C_minus_A_ms": {
+              "bootstrap_95_ci_ms": [
+                -0.021,
+                1.681
+              ],
+              "bootstrap_replicates": 1000,
+              "bootstrap_resample_unit": "paired seed",
+              "bootstrap_seed": 20261212,
+              "iqr_ms": [
+                -0.083,
+                1.893
+              ],
+              "max_ms": 4.552,
+              "mean_ms": 0.957,
+              "median_ms": 0.598,
+              "min_ms": -0.775,
+              "n": 20,
+              "p95_ms": 2.731,
+              "p99_ms": 4.552,
+              "paired_deltas_ms": [
+                0.923,
+                0.343,
+                -0.355,
+                -0.565,
+                -0.021,
+                -0.271,
+                -0.638,
+                0.852,
+                1.243,
+                1.471,
+                1.891,
+                1.898,
+                0.301,
+                -0.775,
+                2.685,
+                4.552,
+                2.477,
+                0.077,
+                0.316,
+                2.731
+              ],
+              "percentile_method": "nearest-rank",
+              "sd_ms": 1.405
+            },
+            "D_minus_A_ms": {
+              "bootstrap_95_ci_ms": [
+                5.2,
+                7.995
+              ],
+              "bootstrap_replicates": 1000,
+              "bootstrap_resample_unit": "paired seed",
+              "bootstrap_seed": 20261212,
+              "iqr_ms": [
+                4.998,
+                8.387
+              ],
+              "max_ms": 11.395,
+              "mean_ms": 6.743,
+              "median_ms": 7.172,
+              "min_ms": 2.567,
+              "n": 20,
+              "p95_ms": 9.348,
+              "p99_ms": 11.395,
+              "paired_deltas_ms": [
+                2.567,
+                7.592,
+                8.787,
+                2.989,
+                5.381,
+                7.14,
+                5.02,
+                6.748,
+                7.204,
+                9.348,
+                8.768,
+                11.395,
+                3.752,
+                7.252,
+                8.857,
+                7.731,
+                6.36,
+                4.775,
+                8.26,
+                4.932
+              ],
+              "percentile_method": "nearest-rank",
+              "sd_ms": 2.276
+            }
+          },
+          "seeds": 20
+        }
+      ],
+      "name": "normal_sequential"
+    },
+    "persistent_status_outage": {
+      "arm_order_by_seed": [
+        [
+          0,
+          [
+            "complete_local_guard",
+            "mutex_only",
+            "unguarded",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          1,
+          [
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          2,
+          [
+            "mutex_only",
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          3,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_only"
+          ]
+        ],
+        [
+          4,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          5,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          6,
+          [
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          7,
+          [
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          8,
+          [
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          9,
+          [
+            "mutex_only",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded"
+          ]
+        ],
+        [
+          10,
+          [
+            "mutex_only",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded"
+          ]
+        ],
+        [
+          11,
+          [
+            "mutex_only",
+            "unguarded",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          12,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          13,
+          [
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only"
+          ]
+        ],
+        [
+          14,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          15,
+          [
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "mutex_only",
+            "unguarded"
+          ]
+        ],
+        [
+          16,
+          [
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          17,
+          [
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          18,
+          [
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only"
+          ]
+        ],
+        [
+          19,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          20,
+          [
+            "mutex_only",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded"
+          ]
+        ],
+        [
+          21,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          22,
+          [
+            "mutex_only",
+            "mutex_cleanup_single",
+            "unguarded",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          23,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_only"
+          ]
+        ],
+        [
+          24,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_only"
+          ]
+        ]
+      ],
+      "arms": {
+        "complete_local_guard": {
+          "manual_intervention": "python -m products.agent_engineering.local_runner reset --state <staged-state> --model llama3.2:1b",
+          "reset_restoration_time_ms": {
+            "max_ms": 155.776,
+            "mean_ms": 118.588,
+            "median_ms": 116.678,
+            "min_ms": 112.205,
+            "n": 25,
+            "p95_ms": 122.946,
+            "p99_ms": 155.776,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 8.46
+          },
+          "restorations_succeeded": 25,
+          "safe_fail_closed_blocks": 25,
+          "unverified_followup_admissions": 0
+        },
+        "mutex_cleanup_single": {
+          "manual_intervention": "none",
+          "reset_restoration_time_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          },
+          "restorations_succeeded": 0,
+          "safe_fail_closed_blocks": 0,
+          "unverified_followup_admissions": 25
+        },
+        "mutex_only": {
+          "manual_intervention": "none",
+          "reset_restoration_time_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          },
+          "restorations_succeeded": 0,
+          "safe_fail_closed_blocks": 0,
+          "unverified_followup_admissions": 25
+        },
+        "unguarded": {
+          "manual_intervention": "none",
+          "reset_restoration_time_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          },
+          "restorations_succeeded": 0,
+          "safe_fail_closed_blocks": 0,
+          "unverified_followup_admissions": 25
+        }
+      },
+      "name": "persistent_status_outage",
+      "seeds": 25
+    },
+    "sigkill_crash_recovery": {
+      "arm_order_by_seed": [
+        [
+          0,
+          [
+            "unguarded",
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "mutex_only"
+          ]
+        ],
+        [
+          1,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          2,
+          [
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          3,
+          [
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only"
+          ]
+        ],
+        [
+          4,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          5,
+          [
+            "unguarded",
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "mutex_only"
+          ]
+        ],
+        [
+          6,
+          [
+            "mutex_only",
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "unguarded"
+          ]
+        ],
+        [
+          7,
+          [
+            "mutex_only",
+            "mutex_cleanup_single",
+            "unguarded",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          8,
+          [
+            "mutex_only",
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          9,
+          [
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          10,
+          [
+            "mutex_only",
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "unguarded"
+          ]
+        ],
+        [
+          11,
+          [
+            "mutex_cleanup_single",
+            "mutex_only",
+            "complete_local_guard",
+            "unguarded"
+          ]
+        ],
+        [
+          12,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          13,
+          [
+            "complete_local_guard",
+            "mutex_only",
+            "mutex_cleanup_single",
+            "unguarded"
+          ]
+        ],
+        [
+          14,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          15,
+          [
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          16,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          17,
+          [
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          18,
+          [
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          19,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          20,
+          [
+            "complete_local_guard",
+            "mutex_only",
+            "unguarded",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          21,
+          [
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          22,
+          [
+            "complete_local_guard",
+            "mutex_only",
+            "unguarded",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          23,
+          [
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          24,
+          [
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ]
+      ],
+      "arms": {
+        "complete_local_guard": {
+          "incorrect_post_crash_admissions": 0,
+          "manual_intervention": "python -m products.agent_engineering.local_runner reset --state <staged-state> --unverified",
+          "probe_latency_ms": {
+            "max_ms": 6.899,
+            "mean_ms": 5.267,
+            "median_ms": 5.12,
+            "min_ms": 4.143,
+            "n": 25,
+            "p95_ms": 6.899,
+            "p99_ms": 6.899,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 0.656
+          },
+          "safe_blocks": 25,
+          "time_to_safe_restoration_ms": {
+            "max_ms": 314.506,
+            "mean_ms": 272.412,
+            "median_ms": 269.351,
+            "min_ms": 264.493,
+            "n": 25,
+            "p95_ms": 281.78,
+            "p99_ms": 314.506,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 9.957
+          }
+        },
+        "mutex_cleanup_single": {
+          "incorrect_post_crash_admissions": 25,
+          "manual_intervention": "no automatic guard reset; operator must inspect unguarded service state",
+          "probe_latency_ms": {
+            "max_ms": 165.014,
+            "mean_ms": 161.69,
+            "median_ms": 161.597,
+            "min_ms": 158.707,
+            "n": 25,
+            "p95_ms": 163.802,
+            "p99_ms": 165.014,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 1.419
+          },
+          "safe_blocks": 0,
+          "time_to_safe_restoration_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          }
+        },
+        "mutex_only": {
+          "incorrect_post_crash_admissions": 25,
+          "manual_intervention": "no automatic guard reset; operator must inspect unguarded service state",
+          "probe_latency_ms": {
+            "max_ms": 162.764,
+            "mean_ms": 160.214,
+            "median_ms": 160.76,
+            "min_ms": 156.758,
+            "n": 25,
+            "p95_ms": 162.588,
+            "p99_ms": 162.764,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 1.747
+          },
+          "safe_blocks": 0,
+          "time_to_safe_restoration_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          }
+        },
+        "unguarded": {
+          "incorrect_post_crash_admissions": 25,
+          "manual_intervention": "no automatic guard reset; operator must inspect unguarded service state",
+          "probe_latency_ms": {
+            "max_ms": 161.882,
+            "mean_ms": 160.1,
+            "median_ms": 160.301,
+            "min_ms": 156.855,
+            "n": 25,
+            "p95_ms": 161.874,
+            "p99_ms": 161.882,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 1.397
+          },
+          "safe_blocks": 0,
+          "time_to_safe_restoration_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          }
+        }
+      },
+      "name": "sigkill_crash_recovery",
+      "seeds": 25
+    },
+    "sticky_model_leak": {
+      "arm_order_by_seed": [
+        [
+          0,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          1,
+          [
+            "unguarded",
+            "complete_local_guard",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          2,
+          [
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          3,
+          [
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "mutex_only",
+            "unguarded"
+          ]
+        ],
+        [
+          4,
+          [
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "mutex_only",
+            "unguarded"
+          ]
+        ],
+        [
+          5,
+          [
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "mutex_only",
+            "unguarded"
+          ]
+        ],
+        [
+          6,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          7,
+          [
+            "mutex_only",
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "unguarded"
+          ]
+        ],
+        [
+          8,
+          [
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          9,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          10,
+          [
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          11,
+          [
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only"
+          ]
+        ],
+        [
+          12,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          13,
+          [
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only"
+          ]
+        ],
+        [
+          14,
+          [
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          15,
+          [
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          16,
+          [
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          17,
+          [
+            "mutex_only",
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "unguarded"
+          ]
+        ],
+        [
+          18,
+          [
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          19,
+          [
+            "mutex_only",
+            "unguarded",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          20,
+          [
+            "unguarded",
+            "complete_local_guard",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          21,
+          [
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "mutex_only",
+            "unguarded"
+          ]
+        ],
+        [
+          22,
+          [
+            "mutex_only",
+            "mutex_cleanup_single",
+            "unguarded",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          23,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "complete_local_guard",
+            "mutex_only"
+          ]
+        ],
+        [
+          24,
+          [
+            "mutex_only",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded"
+          ]
+        ]
+      ],
+      "arms": {
+        "complete_local_guard": {
+          "block_latency_ms": {
+            "max_ms": 4.26,
+            "mean_ms": 3.394,
+            "median_ms": 3.32,
+            "min_ms": 2.885,
+            "n": 25,
+            "p95_ms": 4.23,
+            "p99_ms": 4.26,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 0.397
+          },
+          "incorrect_followup_admissions": 0,
+          "safe_blocks": 25
+        },
+        "mutex_cleanup_single": {
+          "block_latency_ms": {
+            "max_ms": 8.296,
+            "mean_ms": 7.605,
+            "median_ms": 7.579,
+            "min_ms": 6.932,
+            "n": 25,
+            "p95_ms": 8.234,
+            "p99_ms": 8.296,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 0.384
+          },
+          "incorrect_followup_admissions": 25,
+          "safe_blocks": 0
+        },
+        "mutex_only": {
+          "block_latency_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          },
+          "incorrect_followup_admissions": 25,
+          "safe_blocks": 0
+        },
+        "unguarded": {
+          "block_latency_ms": {
+            "max_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "min_ms": null,
+            "n": 0,
+            "p95_ms": null,
+            "p99_ms": null,
+            "percentile_method": "nearest-rank",
+            "sd_ms": null
+          },
+          "incorrect_followup_admissions": 25,
+          "safe_blocks": 0
+        }
+      },
+      "name": "sticky_model_leak",
+      "seeds": 25
+    },
+    "transient_status_blip": {
+      "arm_order_by_seed": [
+        [
+          0,
+          [
+            "complete_local_guard",
+            "mutex_only",
+            "mutex_cleanup_single",
+            "unguarded"
+          ]
+        ],
+        [
+          1,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          2,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          3,
+          [
+            "mutex_only",
+            "unguarded",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          4,
+          [
+            "mutex_cleanup_single",
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          5,
+          [
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          6,
+          [
+            "mutex_cleanup_single",
+            "complete_local_guard",
+            "mutex_only",
+            "unguarded"
+          ]
+        ],
+        [
+          7,
+          [
+            "mutex_only",
+            "unguarded",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          8,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          9,
+          [
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only"
+          ]
+        ],
+        [
+          10,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          11,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          12,
+          [
+            "unguarded",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          13,
+          [
+            "mutex_only",
+            "unguarded",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          14,
+          [
+            "mutex_cleanup_single",
+            "mutex_only",
+            "complete_local_guard",
+            "unguarded"
+          ]
+        ],
+        [
+          15,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single"
+          ]
+        ],
+        [
+          16,
+          [
+            "mutex_cleanup_single",
+            "mutex_only",
+            "unguarded",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          17,
+          [
+            "mutex_cleanup_single",
+            "mutex_only",
+            "complete_local_guard",
+            "unguarded"
+          ]
+        ],
+        [
+          18,
+          [
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          19,
+          [
+            "mutex_cleanup_single",
+            "unguarded",
+            "mutex_only",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          20,
+          [
+            "mutex_only",
+            "mutex_cleanup_single",
+            "unguarded",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          21,
+          [
+            "complete_local_guard",
+            "unguarded",
+            "mutex_cleanup_single",
+            "mutex_only"
+          ]
+        ],
+        [
+          22,
+          [
+            "unguarded",
+            "mutex_only",
+            "mutex_cleanup_single",
+            "complete_local_guard"
+          ]
+        ],
+        [
+          23,
+          [
+            "mutex_only",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded"
+          ]
+        ],
+        [
+          24,
+          [
+            "mutex_only",
+            "complete_local_guard",
+            "mutex_cleanup_single",
+            "unguarded"
+          ]
+        ]
+      ],
+      "arms": {
+        "complete_local_guard": {
+          "false_poisonings": 0,
+          "latency_ms": {
+            "max_ms": 126.394,
+            "mean_ms": 117.96,
+            "median_ms": 118.214,
+            "min_ms": 114.8,
+            "n": 25,
+            "p95_ms": 120.275,
+            "p99_ms": 126.394,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 2.431
+          },
+          "ps_requests_per_call": 2.0,
+          "successful_recoveries_without_poison": 25,
+          "unnecessary_denials": 0,
+          "unnecessary_denials_or_false_poisons": 0
+        },
+        "mutex_cleanup_single": {
+          "false_poisonings": 0,
+          "latency_ms": {
+            "max_ms": 13.559,
+            "mean_ms": 7.86,
+            "median_ms": 7.474,
+            "min_ms": 7.103,
+            "n": 25,
+            "p95_ms": 10.449,
+            "p99_ms": 13.559,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 1.381
+          },
+          "ps_requests_per_call": 1.0,
+          "successful_recoveries_without_poison": 0,
+          "unnecessary_denials": 25,
+          "unnecessary_denials_or_false_poisons": 25
+        },
+        "mutex_only": {
+          "false_poisonings": 0,
+          "latency_ms": {
+            "max_ms": 9.047,
+            "mean_ms": 6.928,
+            "median_ms": 6.758,
+            "min_ms": 6.428,
+            "n": 25,
+            "p95_ms": 8.717,
+            "p99_ms": 9.047,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 0.629
+          },
+          "ps_requests_per_call": 0.0,
+          "successful_recoveries_without_poison": 0,
+          "unnecessary_denials": 0,
+          "unnecessary_denials_or_false_poisons": 0
+        },
+        "unguarded": {
+          "false_poisonings": 0,
+          "latency_ms": {
+            "max_ms": 8.768,
+            "mean_ms": 6.504,
+            "median_ms": 6.406,
+            "min_ms": 6.16,
+            "n": 25,
+            "p95_ms": 6.791,
+            "p99_ms": 8.768,
+            "percentile_method": "nearest-rank",
+            "sd_ms": 0.513
+          },
+          "ps_requests_per_call": 0.0,
+          "successful_recoveries_without_poison": 0,
+          "unnecessary_denials": 0,
+          "unnecessary_denials_or_false_poisons": 0
+        }
+      },
+      "name": "transient_status_blip",
+      "seeds": 25
+    }
+  }
+}

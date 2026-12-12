@@ -1,0 +1,64 @@
+{
+  "schema_version": "execution-plan-v1",
+  "execution_id": "physical-ai-harness-no-network-execution-2026-06-24",
+  "task_id": "physical-ai-geotwin-evaluation-pilot-2026-06-24",
+  "provider": "deterministic-script",
+  "task_descriptor_ref": "products/agent_engineering/fixtures/tasks/geotwin-evaluation.task.json",
+  "approval_ref": "products/agent_engineering/fixtures/approvals/internal-dry-run.approval.json",
+  "credential_scope_ref": "products/agent_engineering/fixtures/credential-scopes/no-credentials.scope.json",
+  "worktree_policy": {
+    "mode": "current-worktree-no-network",
+    "network": "disabled",
+    "destructive_actions_allowed": false,
+    "external_actions_allowed": false,
+    "requires_clean_output_dir": true
+  },
+  "commands": [
+    {
+      "name": "contract-bundle-validation",
+      "argv": [
+        "python3",
+        "-m",
+        "products.agent_engineering.validator",
+        "--bundle",
+        "products/agent_engineering/fixtures/tasks/geotwin-evaluation.task.json"
+      ]
+    },
+    {
+      "name": "readiness-audit",
+      "argv": [
+        "python3",
+        "-m",
+        "products.agent_engineering.readiness"
+      ]
+    },
+    {
+      "name": "physical-ai-harness",
+      "argv": [
+        "python3",
+        "-m",
+        "products.physical_ai_research_evaluation_harness.harness",
+        "--task",
+        "products/agent_engineering/fixtures/tasks/geotwin-evaluation.task.json",
+        "--output",
+        "tmp/physical-ai-evaluation",
+        "--provider",
+        "deterministic-script",
+        "--provider",
+        "codex-local-review",
+        "--provider",
+        "local-ollama-review"
+      ]
+    }
+  ],
+  "output_dir": "tmp/physical-ai-evaluation",
+  "expected_artifacts": [
+    "tmp/physical-ai-evaluation/result_manifest.json",
+    "tmp/physical-ai-evaluation/evaluation_bundle.json",
+    "tmp/physical-ai-evaluation/lane_results.json",
+    "tmp/physical-ai-evaluation/adapter_comparison.json",
+    "tmp/physical-ai-evaluation/provider_results/deterministic-script.result_manifest.json",
+    "tmp/physical-ai-evaluation/provider_results/codex-local-review.result_manifest.json",
+    "tmp/physical-ai-evaluation/provider_results/local-ollama-review.result_manifest.json"
+  ]
+}

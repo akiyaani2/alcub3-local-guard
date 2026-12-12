@@ -1,0 +1,50 @@
+{
+  "schema_version": "agent-task-v1",
+  "task_id": "physical-ai-geotwin-evaluation-pilot-2026-06-24",
+  "task_type": "physical-ai-evaluation-harness-run",
+  "owner": "Harness Engineering Lead",
+  "source_packet_ref": "products/agent_engineering/fixtures/source-packets/physical-ai-top-opportunities.source-packet.json",
+  "benchmark_suite_ref": "products/agent_engineering/fixtures/benchmarks/physical-ai-evaluation.benchmark.json",
+  "allowed_providers": [
+    "deterministic-script",
+    "local-ollama-review",
+    "codex-local-review"
+  ],
+  "sandbox_policy": {
+    "network": "disabled",
+    "external_credentials": "forbidden",
+    "data_boundary": "synthetic-public-safe-only",
+    "write_scope": "local-output-directory-only"
+  },
+  "approval_requirements": {
+    "external_actions": "not_authorized",
+    "human_review_required": true,
+    "approval_authority": "Project Maintainer"
+  },
+  "evaluation_lanes": [
+    "geotwin",
+    "dla",
+    "nsf",
+    "don"
+  ],
+  "acceptance_criteria": [
+    "Validate task, source packet, benchmark suite, and generated result manifest.",
+    "Generate one result manifest with provenance and review state.",
+    "Generate lane outputs for GeoTwin, DLA, NSF, and DON using synthetic/public-safe references.",
+    "Block external actions, live integrations, customer data, CUI, classified data, and operational claims."
+  ],
+  "result_manifest_expectation": {
+    "status": "succeeded",
+    "review_state": "yellow",
+    "human_review_required": true
+  },
+  "budget": {
+    "max_wall_clock_seconds": 60,
+    "max_network_calls": 0,
+    "max_external_actions": 0
+  },
+  "rollback": {
+    "strategy": "delete generated output directory",
+    "destructive_actions_required": false
+  }
+}

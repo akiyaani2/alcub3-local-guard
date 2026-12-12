@@ -1,0 +1,56 @@
+{
+  "schema_version": "approval-request-v1",
+  "request_id": "agent-engineering-live-github-promotion-request-2026-06-24",
+  "task_id": "physical-ai-geotwin-evaluation-pilot-2026-06-24",
+  "requested_decision": "approved-external-action",
+  "requested_by": "Harness Engineering & Routing Leads",
+  "approval_authority": "Project Maintainer",
+  "promotion_plan_ref": "products/agent_engineering/fixtures/promotions/agent-engineering-epics.live-promotion.template.json",
+  "requested_actions": [
+    "create live GitHub issues from the approved agent-engineering epic payloads in alcub3-local-guard",
+    "use local GitHub CLI authentication only for the requested issue creation",
+    "preserve the dry-run issue body source paths and payload hashes as evidence"
+  ],
+  "external_actions_requested": true,
+  "credential_use_requested": true,
+  "network_requested": true,
+  "safety_controls": [
+    "live promotion requires a separate unexpired approved-external-action ApprovalRecord",
+    "live promotion requires --execute-live and --confirm-external-action flags",
+    "live promotion requires --confirm-repository alcub3-local-guard",
+    "issue payloads must match the local epic body source hashes reviewed in the approval packet",
+    "release gate must be green before live execution"
+  ],
+  "not_authorized": [
+    "external submissions",
+    "sponsor or customer outreach",
+    "provider SDK calls",
+    "public launch",
+    "credential use outside local GitHub issue creation",
+    "modifying or deleting existing GitHub issues"
+  ],
+  "expires_at": "2026-07-08T00:00:00Z",
+  "evidence_refs": [
+    "products/agent_engineering/fixtures/promotions/agent-engineering-epics.dry-run-promotion.json",
+    "products/agent_engineering/fixtures/promotions/agent-engineering-epics.live-promotion.template.json",
+    "products/agent_engineering/fixtures/source-docs/agent-engineering-protocol-contract-standard.md",
+    "products/agent_engineering/github_epics"
+  ],
+  "approval_record_template": {
+    "schema_version": "approval-record-v1",
+    "task_id": "physical-ai-geotwin-evaluation-pilot-2026-06-24",
+    "approval_authority": "Project Maintainer",
+    "decision": "approved-external-action",
+    "allowed_actions": [
+      "create live GitHub issues from the approved agent-engineering epic payloads in alcub3-local-guard",
+      "use local GitHub CLI authentication only for the requested issue creation",
+      "preserve the dry-run issue body source paths and payload hashes as evidence"
+    ],
+    "external_actions_authorized": true,
+    "credential_use_authorized": true,
+    "network_authorized": true,
+    "evidence_refs": [
+      "products/agent_engineering/fixtures/approval-requests/live-github-promotion.approval-request.json"
+    ]
+  }
+}

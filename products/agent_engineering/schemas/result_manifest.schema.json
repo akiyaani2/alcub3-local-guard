@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alcub3.internal/schemas/agent-engineering/result_manifest.schema.json",
+  "title": "ALCUB3 ResultManifest",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "result_id",
+    "task_id",
+    "status",
+    "provider",
+    "source_packet_ref",
+    "benchmark_suite_ref",
+    "adapter_trace_id",
+    "failure_class",
+    "external_actions_authorized",
+    "outputs",
+    "metrics",
+    "provenance",
+    "review_state",
+    "claim_boundary",
+    "red_lines"
+  ],
+  "properties": {
+    "schema_version": { "const": "result-manifest-v1" },
+    "result_id": { "type": "string" },
+    "task_id": { "type": "string" },
+    "status": { "enum": ["succeeded", "failed", "blocked", "partial"] },
+    "provider": { "type": "string" },
+    "source_packet_ref": { "type": "string" },
+    "benchmark_suite_ref": { "type": "string" },
+    "adapter_trace_id": { "type": "string" },
+    "failure_class": { "type": "string" },
+    "external_actions_authorized": { "const": false },
+    "outputs": { "type": "array", "minItems": 1 },
+    "metrics": { "type": "object" },
+    "provenance": { "type": "object" },
+    "review_state": { "type": "object" },
+    "claim_boundary": { "type": "array", "minItems": 1 },
+    "red_lines": { "type": "array", "minItems": 1 }
+  }
+}

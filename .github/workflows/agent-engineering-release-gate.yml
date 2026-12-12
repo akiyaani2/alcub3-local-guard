@@ -1,0 +1,53 @@
+name: Agent Engineering Release Gate
+
+on:
+  pull_request:
+    paths:
+      - "products/agent_engineering/**"
+      - "products/physical_ai_research_evaluation_harness/**"
+      - "tests/test_agent_engineering_*.py"
+      - "tests/test_physical_ai_research_evaluation_harness.py"
+      - ".github/workflows/agent-engineering-release-gate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-engineering-release-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-gate:
+    name: Local No-Network Release Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run standalone unit tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Preflight release-gate command list
+        run: python3 -m products.agent_engineering.release_gate --preflight
+
+      - name: Run release gate
+        run: python3 -m products.agent_engineering.release_gate --output tmp/agent-engineering-release-gate-report.json
+
+      - name: Validate release-gate report artifact
+        run: python3 -m products.agent_engineering.release_report tmp/agent-engineering-release-gate-report.json --clean-managed-cache
+
+      - name: Upload release-gate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-engineering-release-gate-report
+          path: tmp/agent-engineering-release-gate-report.json
+          if-no-files-found: ignore

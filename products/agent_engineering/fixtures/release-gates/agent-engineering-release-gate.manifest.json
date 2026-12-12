@@ -1,0 +1,70 @@
+{
+  "schema_version": "agent-engineering-release-gate-manifest-v1",
+  "release_gate_id": "agent-engineering-local-production-gate",
+  "owner": "Harness Engineering & Governance Leads",
+  "mode": "local-no-network",
+  "command_count": 18,
+  "command_names": [
+    "compileall",
+    "targeted-unittest",
+    "release-manifest",
+    "schema-inventory",
+    "contract-fixtures",
+    "task-bundle",
+    "readiness",
+    "production-readiness",
+    "promotion-dry-run",
+    "approval-request",
+    "promotion-review-consistency",
+    "evidence-bundle",
+    "evidence-bundle-validate",
+    "approved-local-execution",
+    "live-boundary-smoke",
+    "report-safety",
+    "provider-manifests",
+    "diff-check"
+  ],
+  "targeted_tests": [
+    "tests/test_agent_engineering_approval_requests.py",
+    "tests/test_agent_engineering_contracts.py",
+    "tests/test_agent_engineering_ci_workflow.py",
+    "tests/test_agent_engineering_execution_gates.py",
+    "tests/test_agent_engineering_local_runner.py",
+    "tests/test_agent_engineering_evidence.py",
+    "tests/test_agent_engineering_readiness.py",
+    "tests/test_agent_engineering_schema_inventory.py",
+    "tests/test_physical_ai_research_evaluation_harness.py"
+  ],
+  "contract_fixtures": [
+    "products/agent_engineering/fixtures/approval-requests/live-github-promotion.approval-request.json",
+    "products/agent_engineering/fixtures/approvals/internal-dry-run.approval.json",
+    "products/agent_engineering/fixtures/credential-scopes/no-credentials.scope.json",
+    "products/agent_engineering/fixtures/execution-plans/physical-ai-harness.execution-plan.json",
+    "products/agent_engineering/fixtures/promotions/agent-engineering-epics.dry-run-promotion.json"
+  ],
+  "provider_manifests": [
+    "tmp/physical-ai-evaluation/provider_results/deterministic-script.result_manifest.json",
+    "tmp/physical-ai-evaluation/provider_results/codex-local-review.result_manifest.json",
+    "tmp/physical-ai-evaluation/provider_results/local-ollama-review.result_manifest.json"
+  ],
+  "managed_temp_outputs": [
+    "tmp/physical-ai-evaluation",
+    "tmp/agent-engineering-approval-request-packet.json",
+    "tmp/agent-engineering-evidence-bundle.json",
+    "tmp/agent-engineering-live-boundary-smoke.json",
+    "tmp/agent-engineering-epic-promotion-report.json",
+    "tmp/agent-engineering-promotion-review-consistency.json",
+    "tmp/agent-engineering-production-readiness.json"
+  ],
+  "managed_cache_roots": [
+    "products/agent_engineering",
+    "products/physical_ai_research_evaluation_harness",
+    "tests"
+  ],
+  "max_evidence_bundle_bytes": 1000000,
+  "max_release_gate_report_bytes": 2000000,
+  "max_command_output_chars": 6000,
+  "live_actions_authorized": false,
+  "network_authorized": false,
+  "credential_use_authorized": false
+}

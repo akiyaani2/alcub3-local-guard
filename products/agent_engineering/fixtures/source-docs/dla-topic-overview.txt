@@ -1,0 +1,3 @@
+SYNTHETIC PUBLIC-SAFE TOPIC FIXTURE: DLA Organizational Readiness Digital Twin
+Domain: Logistics and organizational readiness digital twin modeling (synthetic scenarios only).
+Boundary: No classified, CUI, customer, or live operational data.

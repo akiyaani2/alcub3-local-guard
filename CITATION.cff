@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "alcub3-local-guard: Fail-Closed Local Execution Guard, Contract Schemas, and Deterministic Agent Harness (Companion to SoK: Beyond the Model Weights)"
+message: "If you use this software, contract schemas, or fault-injection benchmark suite, please cite the accompanying SoK preprint."
+type: software
+authors:
+  - family-names: Stark
+    given-names: Aaron
+    affiliation: "ALCUB3 Labs, New York, NY"
+repository-code: "https://github.com/akiyaani2/alcub3-local-guard"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-03"
+keywords:
+  - agent-harnesses
+  - fail-closed
+  - local-llm-inference
+  - contract-driven-execution
+  - fault-injection
+  - unified-memory

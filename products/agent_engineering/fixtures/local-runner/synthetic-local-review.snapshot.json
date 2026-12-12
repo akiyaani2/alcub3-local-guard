@@ -1,0 +1,31 @@
+{
+  "credential_use": "none",
+  "data_classification": "synthetic-public-safe",
+  "endpoint_policy": "loopback-only",
+  "external_actions_authorized": false,
+  "guard_policy": {
+    "cleanup_timeout_seconds": 5.0,
+    "max_concurrency": 1,
+    "max_context_tokens": 8192,
+    "max_output_tokens": 512,
+    "max_prompt_bytes": 7680,
+    "max_queue_depth": 2,
+    "max_request_timeout_seconds": 60.0,
+    "queue_timeout_seconds": 5.0
+  },
+  "model": "llama3.2:1b",
+  "request": {
+    "keep_alive": 0,
+    "model": "llama3.2:1b",
+    "options": {
+      "num_ctx": 8192,
+      "num_predict": 512,
+      "temperature": 0
+    },
+    "prompt": "Review this synthetic record for unsupported claims: {'claim': 'demo only', 'evidence': 'synthetic fixture'}. Return one concise finding.",
+    "stream": false
+  },
+  "request_digest": "1c3423066474547158bb33d4811b5c07c95b107f0e926e279c92d48bc4b711f5",
+  "schema_version": "local-review-snapshot-v2",
+  "task_id": "synthetic-local-review-2026-07-11"
+}

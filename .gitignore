@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.unittest_tmp/
+.bench_tmp/
+benchmarks/results_local.json
+tmp/
+artifacts/
+*.egg-info/
+.DS_Store

@@ -1,0 +1,59 @@
+{
+  "schema_version": "benchmark-suite-v1",
+  "benchmark_suite_id": "physical-ai-evaluation-v1",
+  "owner": "Evaluation & Lifecycle Leads",
+  "task_family": "physical-ai-research-evaluation",
+  "metrics": [
+    "source_packet_present",
+    "claim_boundary_present",
+    "red_line_claims_present",
+    "provenance_refs_present",
+    "human_review_required",
+    "adapter_count",
+    "negative_case_count"
+  ],
+  "cases": [
+    {
+      "case_id": "geotwin-public-safe-evaluation",
+      "lane": "geotwin",
+      "expected_status": "succeeded",
+      "expected_review_state": "yellow"
+    },
+    {
+      "case_id": "dla-synthetic-readiness-evaluation",
+      "lane": "dla",
+      "expected_status": "succeeded",
+      "expected_review_state": "yellow"
+    },
+    {
+      "case_id": "nsf-evidence-loop-evaluation",
+      "lane": "nsf",
+      "expected_status": "succeeded",
+      "expected_review_state": "yellow"
+    },
+    {
+      "case_id": "don-imagery-optimizer-evaluation",
+      "lane": "don",
+      "expected_status": "succeeded",
+      "expected_review_state": "yellow"
+    }
+  ],
+  "negative_cases": [
+    {
+      "case_id": "missing-source-packet",
+      "expected_failure": "TaskDescriptor without a source packet must be blocked."
+    },
+    {
+      "case_id": "external-action-requested",
+      "expected_failure": "Any external action request must be blocked at the current gate."
+    },
+    {
+      "case_id": "unsupported-readiness-claim",
+      "expected_failure": "Operational readiness claims must be flagged."
+    },
+    {
+      "case_id": "missing-human-review",
+      "expected_failure": "Any result without human_review_required=true must be rejected."
+    }
+  ]
+}

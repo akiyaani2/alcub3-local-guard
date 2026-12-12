@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alcub3.internal/schemas/agent-engineering/epic_promotion_plan.schema.json",
+  "title": "ALCUB3 EpicPromotionPlan",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "promotion_id",
+    "mode",
+    "source_epic_dir",
+    "destination",
+    "approval_ref",
+    "issue_bodies",
+    "external_actions_authorized"
+  ],
+  "properties": {
+    "schema_version": { "const": "epic-promotion-plan-v1" },
+    "promotion_id": { "type": "string" },
+    "mode": { "enum": ["dry-run", "live-github"] },
+    "source_epic_dir": { "type": "string" },
+    "destination": { "type": "object" },
+    "approval_ref": { "type": "string" },
+    "approval_request_ref": { "type": "string" },
+    "issue_bodies": { "type": "array", "minItems": 1 },
+    "external_actions_authorized": { "type": "boolean" }
+  }
+}

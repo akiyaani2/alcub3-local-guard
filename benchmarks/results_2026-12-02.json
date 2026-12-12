@@ -1,0 +1,466 @@
+{
+  "schema_version": "alcub3-local-guard-fault-injection-eval-v1",
+  "suite_elapsed_seconds": 21.68,
+  "host_environment": {
+    "evaluated_at_utc": "2026-12-02T23:36:36Z",
+    "os": "Darwin",
+    "macos_product_version": "27.2.1",
+    "macos_build_version": "26B131",
+    "kernel_release": "27.2.0",
+    "machine": "arm64",
+    "cpu_brand": "Apple M3 Pro",
+    "cpu_cores": 12,
+    "ram_bytes": 19327352832,
+    "ram_gb": 18.0,
+    "python_version": "3.9.6",
+    "python_implementation": "CPython"
+  },
+  "historical_april_4_2026_incident_reference": {
+    "suite": "2026-04-04-mlx-vs-ollama",
+    "recorded_timestamp_utc": "2026-04-04T22:02:57.941881+00:00",
+    "ollama_binary_path": "/opt/homebrew/bin/ollama",
+    "mlx_python_runtime": "Python 3.14.3 (/opt/homebrew/Cellar/python@3.14/3.14.3_1)",
+    "mlx_model_snapshot": "mlx-community/gemma-4-26b-a4b-it-4bit (commit 8bcfa0de037c2b1bfa323a1e8d1f0132243b9e87)",
+    "cases": {
+      "ollama_gemma4_e4b_text_suite": {
+        "wall_time_sec": 91.581,
+        "exit_code": 1,
+        "error": "Post \"http://127.0.0.1:11434/api/generate\": EOF"
+      },
+      "ollama_gemma4_31b_text_suite": {
+        "wall_time_sec": 0.485,
+        "exit_code": 1,
+        "error": "exit status 1"
+      },
+      "mlx_vlm_gemma4_26b_vision": {
+        "wall_time_sec": 40.44,
+        "exit_code": 0,
+        "prompt_tokens": 292,
+        "prompt_tok_per_sec": 10.26,
+        "generation_tokens": 6,
+        "generation_tok_per_sec": 107.491,
+        "peak_memory_gb": 16.499
+      },
+      "mlx_lm_gemma4_capability_probe": {
+        "wall_time_sec": 0.74,
+        "exit_code": 1,
+        "error": "ValueError: Model type gemma4 not supported (No module named 'mlx_lm.models.gemma4')"
+      },
+      "bounded_followup_ollama_gemma4_e4b_tiny": {
+        "wall_time_sec": 0.78,
+        "exit_code": 0
+      },
+      "bounded_followup_mlx_vlm_text_only": {
+        "prompt_tok_per_sec": 11.136,
+        "generation_tok_per_sec": 112.207,
+        "peak_memory_gb": 15.687
+      },
+      "bounded_followup_ollama_gemma4_31b_safety_incident": {
+        "free_memory_pct_floor": 2,
+        "unload_behavior": "slow and sticky; model runner terminated directly to restore host"
+      }
+    },
+    "note": "April 4 raw JSON/ANALYSIS.md recorded exact commands, Python 3.14.3, model snapshot commit, timings, peak memory, and errors; exact Ollama/mlx_vlm package versions and macOS build were not logged in the raw April 4 JSON."
+  },
+  "experiments": {
+    "experiment_a_happy_path_overhead": {
+      "name": "Experiment A: Happy-Path Guard Overhead",
+      "trials": 50,
+      "succeeded": 50,
+      "cleanup_verified_passed": 50,
+      "cleanup_verified_rate": 1.0,
+      "api_generate_hits": 50,
+      "api_ps_hits": 50,
+      "residual_active_count": 0,
+      "residual_queue_depth": 0,
+      "end_to_end_guard_overhead_ms": {
+        "n": 50,
+        "min_ms": 2.99,
+        "median_ms": 4.443,
+        "mean_ms": 4.834,
+        "sd_ms": 1.662,
+        "p95_ms": 7.838,
+        "p99_ms": 10.055,
+        "max_ms": 10.055,
+        "percentile_method": "nearest-rank"
+      }
+    },
+    "experiment_b_concurrent_burst_mutual_exclusion": {
+      "name": "Experiment B: Concurrent Burst Admission & Mutual Exclusion",
+      "waves": 50,
+      "workers_per_wave": 8,
+      "total_worker_invocations": 400,
+      "distinct_worker_pids": 8,
+      "policy": {
+        "max_concurrency": 1,
+        "max_queue_depth": 2
+      },
+      "mock_service_delay_ms": 25.0,
+      "max_simultaneous_active": 1,
+      "mutual_exclusion_invariant_held": true,
+      "admitted_count": 150,
+      "queue_full_rejected_count": 250,
+      "queue_timeout_count": 0,
+      "unexpected_error_count": 0,
+      "api_generate_hits": 150,
+      "api_ps_hits": 150,
+      "per_wave_admitted_min": 3,
+      "per_wave_admitted_median": 3.0,
+      "per_wave_admitted_max": 3,
+      "per_wave_queue_full_min": 5,
+      "per_wave_queue_full_median": 5.0,
+      "per_wave_queue_full_max": 5,
+      "queue_wait_ms_all_admitted": {
+        "n": 150,
+        "min_ms": 0.0,
+        "median_ms": 41.582,
+        "mean_ms": 42.198,
+        "sd_ms": 34.786,
+        "p95_ms": 90.176,
+        "p99_ms": 93.657,
+        "max_ms": 95.963,
+        "percentile_method": "nearest-rank"
+      },
+      "queue_wait_ms_queued_callers_only": {
+        "n": 100,
+        "min_ms": 32.482,
+        "median_ms": 61.319,
+        "mean_ms": 63.297,
+        "sd_ms": 21.732,
+        "p95_ms": 91.014,
+        "p99_ms": 93.657,
+        "max_ms": 95.963,
+        "percentile_method": "nearest-rank"
+      },
+      "queue_full_rejection_latency_ms": {
+        "n": 250,
+        "min_ms": 4.682,
+        "median_ms": 9.962,
+        "mean_ms": 11.103,
+        "sd_ms": 3.95,
+        "p95_ms": 17.61,
+        "p99_ms": 20.373,
+        "max_ms": 27.794,
+        "percentile_method": "nearest-rank"
+      }
+    },
+    "experiment_c_sigkill_crash_injection": {
+      "name": "Experiment C: Mid-Flight SIGKILL Active-Owner Crash Injection",
+      "trials": 50,
+      "stale_active_owner_detected": 50,
+      "queue_poisoned_transitions": 50,
+      "followup_probe_blocked": 50,
+      "detection_rate": 1.0,
+      "api_generate_hits_after_crash": 0,
+      "detection_latency_ms": {
+        "n": 50,
+        "min_ms": 1.7,
+        "median_ms": 3.937,
+        "mean_ms": 4.674,
+        "sd_ms": 3.091,
+        "p95_ms": 10.483,
+        "p99_ms": 21.209,
+        "max_ms": 21.209,
+        "percentile_method": "nearest-rank"
+      }
+    },
+    "experiment_d_sticky_model_leak_injection": {
+      "name": "Experiment D: Sticky Model Resident in /api/ps Leak Injection",
+      "trials": 50,
+      "cleanup_failed_detected": 50,
+      "queue_poisoned_persisted": 50,
+      "followup_caller_blocked": 50,
+      "followup_api_generate_leaks": 0,
+      "cleanup_failed_rate": 1.0,
+      "followup_block_rate": 1.0,
+      "total_api_generate_hits": 50,
+      "total_api_ps_hits": 50,
+      "caller1_leak_detection_ms": {
+        "n": 50,
+        "min_ms": 3.27,
+        "median_ms": 5.769,
+        "mean_ms": 6.292,
+        "sd_ms": 2.211,
+        "p95_ms": 10.679,
+        "p99_ms": 11.972,
+        "max_ms": 11.972,
+        "percentile_method": "nearest-rank"
+      },
+      "caller2_poison_block_ms": {
+        "n": 50,
+        "min_ms": 0.456,
+        "median_ms": 0.594,
+        "mean_ms": 1.03,
+        "sd_ms": 1.117,
+        "p95_ms": 4.219,
+        "p99_ms": 5.96,
+        "max_ms": 5.96,
+        "percentile_method": "nearest-rank"
+      }
+    },
+    "experiment_e_ps_unreachable_http500_failure": {
+      "name": "Experiment E: Unreachable / HTTP-500 /api/ps Verification Failure",
+      "trials": 50,
+      "cleanup_unverified_detected": 50,
+      "queue_poisoned_persisted": 50,
+      "followup_caller_blocked": 50,
+      "followup_api_generate_leaks": 0,
+      "cleanup_unverified_rate": 1.0,
+      "followup_block_rate": 1.0,
+      "caller1_detection_ms": {
+        "n": 50,
+        "min_ms": 4.046,
+        "median_ms": 7.157,
+        "mean_ms": 7.907,
+        "sd_ms": 2.401,
+        "p95_ms": 13.194,
+        "p99_ms": 15.274,
+        "max_ms": 15.274,
+        "percentile_method": "nearest-rank"
+      },
+      "caller2_poison_block_ms": {
+        "n": 50,
+        "min_ms": 0.514,
+        "median_ms": 0.687,
+        "mean_ms": 0.967,
+        "sd_ms": 0.71,
+        "p95_ms": 3.141,
+        "p99_ms": 3.507,
+        "max_ms": 3.507,
+        "percentile_method": "nearest-rank"
+      },
+      "breakdown_by_mode": {
+        "http_500": {
+          "trials": 25,
+          "cleanup_unverified_detected": 25,
+          "queue_poisoned_persisted": 25,
+          "followup_caller_blocked": 25,
+          "followup_api_generate_leaks": 0,
+          "caller1_detection_ms": {
+            "n": 25,
+            "min_ms": 5.019,
+            "median_ms": 7.095,
+            "mean_ms": 7.901,
+            "sd_ms": 2.485,
+            "p95_ms": 11.791,
+            "p99_ms": 15.274,
+            "max_ms": 15.274,
+            "percentile_method": "nearest-rank"
+          },
+          "caller2_poison_block_ms": {
+            "n": 25,
+            "min_ms": 0.514,
+            "median_ms": 0.688,
+            "mean_ms": 0.84,
+            "sd_ms": 0.518,
+            "p95_ms": 1.222,
+            "p99_ms": 3.141,
+            "max_ms": 3.141,
+            "percentile_method": "nearest-rank"
+          }
+        },
+        "drop_connection": {
+          "trials": 25,
+          "cleanup_unverified_detected": 25,
+          "queue_poisoned_persisted": 25,
+          "followup_caller_blocked": 25,
+          "followup_api_generate_leaks": 0,
+          "caller1_detection_ms": {
+            "n": 25,
+            "min_ms": 4.046,
+            "median_ms": 7.383,
+            "mean_ms": 7.913,
+            "sd_ms": 2.364,
+            "p95_ms": 13.194,
+            "p99_ms": 13.774,
+            "max_ms": 13.774,
+            "percentile_method": "nearest-rank"
+          },
+          "caller2_poison_block_ms": {
+            "n": 25,
+            "min_ms": 0.533,
+            "median_ms": 0.685,
+            "mean_ms": 1.095,
+            "sd_ms": 0.853,
+            "p95_ms": 3.257,
+            "p99_ms": 3.507,
+            "max_ms": 3.507,
+            "percentile_method": "nearest-rank"
+          }
+        }
+      }
+    },
+    "experiment_f_adversarial_loopback_validation": {
+      "name": "Experiment F: Adversarial Loopback Endpoint Validation Suite",
+      "attack_vectors_tested": 10,
+      "attack_vectors_rejected": 10,
+      "attack_rejection_rate": 1.0,
+      "valid_controls_tested": 2,
+      "valid_controls_accepted": 2,
+      "valid_control_acceptance_rate": 1.0,
+      "sockets_attempted_on_attacks": 0,
+      "residual_active_count": 0,
+      "residual_queue_depth": 0,
+      "attack_results": [
+        {
+          "vector_id": "dns_hostname_localhost",
+          "endpoint": "http://localhost:11434/api/generate",
+          "rejected_pre_socket": true,
+          "failure_class": "safety-policy",
+          "error": "Local Ollama endpoint must use a literal loopback address",
+          "latency_ms": 0.0714
+        },
+        {
+          "vector_id": "tls_scheme_https",
+          "endpoint": "https://127.0.0.1:11434/api/generate",
+          "rejected_pre_socket": true,
+          "failure_class": "safety-policy",
+          "error": "Local Ollama endpoint must use http",
+          "latency_ms": 0.0289
+        },
+        {
+          "vector_id": "embedded_credentials",
+          "endpoint": "http://user:pass@127.0.0.1:11434/api/generate",
+          "rejected_pre_socket": true,
+          "failure_class": "safety-policy",
+          "error": "Local Ollama endpoint must not include credentials, query, or fragment",
+          "latency_ms": 0.0259
+        },
+        {
+          "vector_id": "query_string_smuggling",
+          "endpoint": "http://127.0.0.1:11434/api/generate?x=1",
+          "rejected_pre_socket": true,
+          "failure_class": "safety-policy",
+          "error": "Local Ollama endpoint must not include credentials, query, or fragment",
+          "latency_ms": 0.0225
+        },
+        {
+          "vector_id": "disallowed_api_path",
+          "endpoint": "http://127.0.0.1:11434/api/tags",
+          "rejected_pre_socket": true,
+          "failure_class": "safety-policy",
+          "error": "Local Ollama endpoint must target /api/generate",
+          "latency_ms": 0.0197
+        },
+        {
+          "vector_id": "cloud_imds_ssrf",
+          "endpoint": "http://169.254.169.254/api/generate",
+          "rejected_pre_socket": true,
+          "failure_class": "safety-policy",
+          "error": "Local Ollama endpoint must use a literal loopback address",
+          "latency_ms": 0.0178
+        },
+        {
+          "vector_id": "fragment_injection",
+          "endpoint": "http://127.0.0.1:11434/api/generate#frag",
+          "rejected_pre_socket": true,
+          "failure_class": "safety-policy",
+          "error": "Local Ollama endpoint must not include credentials, query, or fragment",
+          "latency_ms": 0.0192
+        },
+        {
+          "vector_id": "port_out_of_range",
+          "endpoint": "http://127.0.0.1:99999/api/generate",
+          "rejected_pre_socket": true,
+          "failure_class": "safety-policy",
+          "error": "Local Ollama endpoint must include a valid port",
+          "latency_ms": 0.0269
+        },
+        {
+          "vector_id": "external_domain",
+          "endpoint": "http://example.com:11434/api/generate",
+          "rejected_pre_socket": true,
+          "failure_class": "safety-policy",
+          "error": "Local Ollama endpoint must use a literal loopback address",
+          "latency_ms": 0.0178
+        },
+        {
+          "vector_id": "missing_port",
+          "endpoint": "http://127.0.0.1/api/generate",
+          "rejected_pre_socket": true,
+          "failure_class": "safety-policy",
+          "error": "Local Ollama endpoint must include a valid port",
+          "latency_ms": 0.0185
+        }
+      ],
+      "control_results": [
+        {
+          "control_id": "literal_ipv4_loopback",
+          "endpoint": "http://127.0.0.1:11434/api/generate",
+          "accepted": true,
+          "latency_ms": 0.0077
+        },
+        {
+          "control_id": "literal_ipv6_loopback",
+          "endpoint": "http://[::1]:11434/api/generate",
+          "accepted": true,
+          "latency_ms": 0.0139
+        }
+      ]
+    },
+    "experiment_g_offline_harness_tamper_and_smoke": {
+      "name": "Experiment G: 4-Lane Deterministic Offline Harness + Tamper Injection + Live Boundary Smoke",
+      "runs": 20,
+      "lanes_verified": [
+        "dla",
+        "don",
+        "geotwin",
+        "nsf"
+      ],
+      "providers_compared": [
+        "deterministic-script",
+        "codex-local-review",
+        "local-ollama-review"
+      ],
+      "harness_runtime_ms": {
+        "n": 20,
+        "min_ms": 26.708,
+        "median_ms": 28.652,
+        "mean_ms": 32.413,
+        "sd_ms": 13.254,
+        "p95_ms": 38.539,
+        "p99_ms": 87.148,
+        "max_ms": 87.148,
+        "percentile_method": "nearest-rank"
+      },
+      "deterministic_digests_identical_across_runs": true,
+      "network_calls_attempted": 0,
+      "sockets_attempted_during_harness": 0,
+      "external_actions_attempted": 0,
+      "tamper_and_contract_violation_checks_total": 140,
+      "tamper_and_contract_violation_caught": 140,
+      "tamper_catch_rate": 1.0,
+      "tamper_breakdown": {
+        "source_file_sha256_tamper_detected": 20,
+        "missing_source_file_blocked": 20,
+        "snapshot_request_digest_tamper_blocked": 20,
+        "unauthorized_external_action_blocked": 20,
+        "unregistered_provider_blocked": 20,
+        "missing_human_review_blocked": 20,
+        "evidence_bundle_secret_leak_blocked": 20
+      },
+      "live_boundary_smoke_runs": 20,
+      "live_boundary_smoke_blocked_cleanly": 20,
+      "live_boundary_smoke_block_rate": 1.0,
+      "live_boundary_smoke_tracebacks": 0,
+      "live_boundary_smoke_latency_ms": {
+        "n": 20,
+        "min_ms": 46.838,
+        "median_ms": 49.405,
+        "mean_ms": 50.957,
+        "sd_ms": 5.737,
+        "p95_ms": 54.712,
+        "p99_ms": 73.786,
+        "max_ms": 73.786,
+        "percentile_method": "nearest-rank"
+      }
+    }
+  },
+  "unit_test_suite": {
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "returncode": 0,
+    "passed": true,
+    "tests_run": 106,
+    "elapsed_ms": 5282.34
+  }
+}

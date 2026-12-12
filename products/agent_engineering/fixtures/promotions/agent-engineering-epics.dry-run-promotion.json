@@ -1,0 +1,51 @@
+{
+  "schema_version": "epic-promotion-plan-v1",
+  "promotion_id": "agent-engineering-epics-dry-run-2026-06-24",
+  "mode": "dry-run",
+  "source_epic_dir": "products/agent_engineering/github_epics",
+  "destination": {
+    "system": "github",
+    "repository": "alcub3-local-guard",
+    "labels": [
+      "agent-engineering",
+      "epic",
+      "definition-ready"
+    ]
+  },
+  "approval_ref": "products/agent_engineering/fixtures/approvals/internal-dry-run.approval.json",
+  "external_actions_authorized": false,
+  "issue_bodies": [
+    {
+      "title": "Universal Agent Task Protocol",
+      "path": "products/agent_engineering/github_epics/issue-body-01-universal-agent-task-protocol.md"
+    },
+    {
+      "title": "Physical AI Research Evaluation Harness",
+      "path": "products/agent_engineering/github_epics/issue-body-02-physical-ai-research-evaluation-harness.md"
+    },
+    {
+      "title": "Provider Adapter Spike",
+      "path": "products/agent_engineering/github_epics/issue-body-03-provider-adapter-spike.md"
+    },
+    {
+      "title": "Agent-Ready Source Packet Standard",
+      "path": "products/agent_engineering/github_epics/issue-body-04-agent-ready-source-packet-standard.md"
+    },
+    {
+      "title": "Hooks, Approvals, and Credential Scope",
+      "path": "products/agent_engineering/github_epics/issue-body-05-hooks-approvals-credential-scope.md"
+    },
+    {
+      "title": "Agent Benchmark Negative Case Repository",
+      "path": "products/agent_engineering/github_epics/issue-body-06-agent-benchmark-negative-case-repository.md"
+    },
+    {
+      "title": "Active Readiness Audit for Agent Fleets",
+      "path": "products/agent_engineering/github_epics/issue-body-07-active-readiness-audit-agent-fleets.md"
+    },
+    {
+      "title": "Long-Running Work Handoff Harness",
+      "path": "products/agent_engineering/github_epics/issue-body-08-long-running-work-handoff-harness.md"
+    }
+  ]
+}

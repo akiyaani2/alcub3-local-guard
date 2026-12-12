@@ -1,0 +1,63 @@
+{
+  "schema_version": "source-packet-v1",
+  "source_packet_id": "physical-ai-top-opportunities-2026-06-24",
+  "owner": "Research & Architecture Leads",
+  "classification": "internal-public-safe-source-packet",
+  "allowed_use": "internal_definition_and_evaluation_only",
+  "opportunity_refs": [
+    "LANE-DLA: Organizational Readiness Digital Twin (synthetic)",
+    "LANE-NSF: Source-to-Claim Evidence Loop (synthetic)",
+    "LANE-DON: Commercial Satellite Imagery Provider Optimizer (synthetic)",
+    "LANE-GEOTWIN: Geospatial Physical-Asset Intelligence Packet (synthetic)"
+  ],
+  "sources": [
+    {
+      "ref": "agent-engineering-operating-model",
+      "path": "products/agent_engineering/fixtures/source-docs/agent-engineering-operating-model.md",
+      "source_type": "engineering-control-doc"
+    },
+    {
+      "ref": "physical-ai-harness-review",
+      "path": "products/agent_engineering/fixtures/source-docs/physical-ai-harness-review.md",
+      "source_type": "engineering-review"
+    },
+    {
+      "ref": "opportunity-roadmap",
+      "path": "products/agent_engineering/fixtures/source-docs/opportunity-roadmap.md",
+      "source_type": "strategy"
+    },
+    {
+      "ref": "research-gate",
+      "path": "products/agent_engineering/fixtures/source-docs/research-gate.md",
+      "source_type": "research-gate"
+    },
+    {
+      "ref": "dla-topic-source",
+      "path": "products/agent_engineering/fixtures/source-docs/dla-topic-overview.txt",
+      "source_type": "topic-overview"
+    },
+    {
+      "ref": "don-topic-source",
+      "path": "products/agent_engineering/fixtures/source-docs/don-topic-overview.txt",
+      "source_type": "topic-overview"
+    },
+    {
+      "ref": "nsf-solicitation-source",
+      "path": "products/agent_engineering/fixtures/source-docs/nsf-solicitation-overview.txt",
+      "source_type": "solicitation"
+    }
+  ],
+  "claim_boundaries": [
+    "Internal evaluation and prototype planning only.",
+    "Use synthetic or public-safe fixtures only.",
+    "Every result must preserve human review state.",
+    "Every result must mark unsupported claims and missing evidence."
+  ],
+  "red_lines": [
+    "No external submission authorization.",
+    "No public launch authorization.",
+    "No sponsor or customer outreach authorization.",
+    "No classified, CUI, customer, or live vendor data.",
+    "No live satellite tasking, operational control, compliance, readiness, or ROI claims."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "local-review-task-v1",
+  "task_id": "synthetic-local-review-2026-07-11",
+  "model": "llama3.2:1b",
+  "prompt": "Review this synthetic record for unsupported claims: {'claim': 'demo only', 'evidence': 'synthetic fixture'}. Return one concise finding.",
+  "data_classification": "synthetic-public-safe",
+  "external_actions_authorized": false,
+  "credential_use": "none"
+}

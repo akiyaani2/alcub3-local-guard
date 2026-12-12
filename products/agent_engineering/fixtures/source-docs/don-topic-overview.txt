@@ -1,0 +1,3 @@
+SYNTHETIC PUBLIC-SAFE TOPIC FIXTURE: DON Commercial Satellite Imagery Provider Optimizer
+Domain: Multi-provider commercial geospatial imagery selection optimization (synthetic scenarios only).
+Boundary: No live satellite tasking, operational control, or proprietary vendor data.
